@@ -1,0 +1,3592 @@
+FreeRTOS event trace
+Note: The name Queue can also mean a semaphore or a mutex, since the mechanism of queues is used for all of them.
+
+MSG #     Time
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+N00001    0,003 QueueTest created - queueQUEUE_TYPE_BASE
+N00002    0,006 QueueSem1 created - queueQUEUE_TYPE_BINARY_SEMAPHORE
+N00003    0,007 Malloc: address 0x20000900, size 1032 bytes
+N00004    0,008 Malloc: address 0x20000D08, size 104 bytes
+N00005    0,035 xTaskCreate TaskTsk1 successful
+N00006    0,036 Malloc: address 0x20000D70, size 1032 bytes
+N00007    0,038 Malloc: address 0x20001178, size 104 bytes
+N00008    0,062 xTaskCreate TaskTsk2 successful
+N00009    0,087 xTaskCreate TaskTsk3 successful
+N00010    0,088 Malloc: address 0x200011E0, size 1032 bytes
+N00011    0,089 Malloc: address 0x200015E8, size 104 bytes
+N00012    0,114 xTaskCreate TaskMain successful
+N00013    0,115 Malloc: address 0x20001650, size 1032 bytes
+N00014    0,117 Malloc: address 0x20001A58, size 104 bytes
+N00015    0,141 xTaskCreate TaskSign successful
+N00016    0,156 xTaskCreate TaskIDLE successful
+N00017    0,160 Queue0720 created - queueQUEUE_TYPE_BASE
+N00018    0,175 xTaskCreate TaskTmr  successful
+N00019    0,176 Task     ran for 0,0000 ms.
+           >>>> TaskTmr  switched in. <<<<
+N00020    0,180 TaskDelayUntil 4294967295
+N00021    0,184 TaskTmr  ran for 0,0075 ms.
+           >>>> TaskSign switched in. <<<<
+N00024    0,186 TaskDelay for 2 ticks
+N00025    0,189 TaskSign ran for 0,0052 ms.
+           >>>> TaskMain switched in. <<<<
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N00027    0,192 TaskDelay for 30 ticks
+N00028    0,194 TaskMain ran for 0,0052 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N00030    0,195 TaskDelay for 50 ticks
+N00031    0,197 TaskTsk1 ran for 0,0034 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00032    1,178 Task increment tick - xTickCount: 0
+N00033    1,179 TaskTsk2 ran for 0,9818 ms.
+           >>>> TaskTsk3 switched in. <<<<
+N00035    1,180 TaskDelay for 30 ticks
+N00036    1,183 TaskTsk3 ran for 0,0033 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00037    2,178 Task increment tick - xTickCount: 1
+N00038    2,180 TaskTsk2 ran for 0,9971 ms.
+           >>>> TaskSign switched in. <<<<
+N00041    2,183 TaskDelay for 2 ticks
+N00042    2,186 TaskSign ran for 0,0064 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00043    3,178 Task increment tick - xTickCount: 2
+N00044    4,178 Task increment tick - xTickCount: 3
+N00045    4,180 TaskTsk2 ran for 1,9934 ms.
+           >>>> TaskSign switched in. <<<<
+N00048    4,183 TaskDelay for 2 ticks
+N00049    4,186 TaskSign ran for 0,0065 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00050    5,178 Task increment tick - xTickCount: 4
+N00051    6,178 Task increment tick - xTickCount: 5
+N00052    6,180 TaskTsk2 ran for 1,9935 ms.
+           >>>> TaskSign switched in. <<<<
+N00055    6,183 TaskDelay for 2 ticks
+N00056    6,186 TaskSign ran for 0,0065 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00057    7,178 Task increment tick - xTickCount: 6
+N00058    8,178 Task increment tick - xTickCount: 7
+N00059    8,180 TaskTsk2 ran for 1,9936 ms.
+           >>>> TaskSign switched in. <<<<
+N00062    8,183 TaskDelay for 2 ticks
+N00063    8,186 TaskSign ran for 0,0066 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00064    9,178 Task increment tick - xTickCount: 8
+N00065   10,178 Task increment tick - xTickCount: 9
+N00066   10,180 TaskTsk2 ran for 1,9934 ms.
+           >>>> TaskSign switched in. <<<<
+N00069   10,184 TaskDelay for 2 ticks
+N00070   10,186 TaskSign ran for 0,0069 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00071   11,178 Task increment tick - xTickCount: 10
+N00072   12,178 Task increment tick - xTickCount: 11
+N00073   12,180 TaskTsk2 ran for 1,9931 ms.
+           >>>> TaskSign switched in. <<<<
+N00076   12,184 TaskDelay for 2 ticks
+N00077   12,186 TaskSign ran for 0,0068 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00078   13,178 Task increment tick - xTickCount: 12
+N00079   14,178 Task increment tick - xTickCount: 13
+N00080   14,180 TaskTsk2 ran for 1,9932 ms.
+           >>>> TaskSign switched in. <<<<
+N00083   14,184 TaskDelay for 2 ticks
+N00084   14,187 TaskSign ran for 0,0069 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00085   15,178 Task increment tick - xTickCount: 14
+N00086   15,277 TaskNotifyTake block: TaskTsk2, IndexToWait 0, ClearCountOnExit = TRUE, TicksToWait 100
+N00087   15,280 TaskTsk2 ran for 1,0937 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00089   16,178 Task increment tick - xTickCount: 15
+N00090   16,180 TaskIDLE ran for 0,8999 ms.
+           >>>> TaskSign switched in. <<<<
+N00093   16,184 TaskDelay for 2 ticks
+N00094   16,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00095   17,178 Task increment tick - xTickCount: 16
+N00096   18,178 Task increment tick - xTickCount: 17
+N00097   18,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N00100   18,184 TaskDelay for 2 ticks
+N00101   18,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00102   19,178 Task increment tick - xTickCount: 18
+N00103   20,178 Task increment tick - xTickCount: 19
+N00104   20,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N00107   20,184 TaskDelay for 2 ticks
+N00108   20,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00109   21,178 Task increment tick - xTickCount: 20
+N00110   22,178 Task increment tick - xTickCount: 21
+N00111   22,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00114   22,184 TaskDelay for 2 ticks
+N00115   22,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00116   23,178 Task increment tick - xTickCount: 22
+N00117   24,178 Task increment tick - xTickCount: 23
+N00118   24,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N00121   24,184 TaskDelay for 2 ticks
+N00122   24,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00123   25,178 Task increment tick - xTickCount: 24
+N00124   26,178 Task increment tick - xTickCount: 25
+N00125   26,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00128   26,184 TaskDelay for 2 ticks
+N00129   26,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00130   27,178 Task increment tick - xTickCount: 26
+N00131   28,178 Task increment tick - xTickCount: 27
+N00132   28,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00135   28,184 TaskDelay for 2 ticks
+N00136   28,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00137   29,178 Task increment tick - xTickCount: 28
+N00138   30,178 Task increment tick - xTickCount: 29
+N00139   30,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N00142   30,184 TaskDelay for 2 ticks
+N00143   30,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskMain switched in. <<<<
+N00144   31,178 Task increment tick - xTickCount: 30
+N00146   32,178 Task increment tick - xTickCount: 31
+N00147   32,180 TaskMain ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N00150   32,184 TaskDelay for 2 ticks
+N00151   32,187 TaskSign ran for 0,0069 ms.
+           >>>> TaskMain switched in. <<<<
+N00152   33,178 Task increment tick - xTickCount: 32
+****** [Main: Resuming Tsk1] ******
+****** [Main: Resuming Tsk3] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N00156   33,210 TaskDelay for 30 ticks
+N00157   33,212 TaskMain ran for 1,0255 ms.
+           >>>> TaskTsk3 switched in. <<<<
+****** [Tsk3: Sending notification to Tsk2] ******
+N00159   33,218 TaskNotifyGiveFromISR TaskTsk2: IndexToNotify 0
+N00160   33,220 Malloc: address 0x20001AC0, size 152 bytes
+N00161   33,224 Stream buffer 0x20001AC0 create successful: type = TYPE_STREAM_BUFFER
+N00162   33,226 Stream buffer 0x20001AC0 send, BytesSent 46
+N00163   33,227 TaskDelay for 10 ticks
+N00164   33,230 TaskTsk3 ran for 0,0174 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00165   33,231 TaskNotifyTake: TaskTsk2, IndexToWait 0, ClearCountOnExit = TRUE, TicksToWait 100
+****** [Tsk2: Received notification from simulated ISR] ******
+N00167   33,233 TaskDelay for 22 ticks
+N00168   33,236 TaskTsk2 ran for 0,0063 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00169   34,178 Task increment tick - xTickCount: 33
+N00170   34,180 TaskIDLE ran for 0,9438 ms.
+           >>>> TaskSign switched in. <<<<
+N00173   34,184 TaskDelay for 2 ticks
+N00174   34,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00175   35,178 Task increment tick - xTickCount: 34
+N00176   36,178 Task increment tick - xTickCount: 35
+N00177   36,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N00180   36,184 TaskDelay for 2 ticks
+N00181   36,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00182   37,178 Task increment tick - xTickCount: 36
+N00183   38,178 Task increment tick - xTickCount: 37
+N00184   38,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N00187   38,184 TaskDelay for 2 ticks
+N00188   38,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00189   39,178 Task increment tick - xTickCount: 38
+N00190   40,178 Task increment tick - xTickCount: 39
+N00191   40,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00194   40,184 TaskDelay for 2 ticks
+N00195   40,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00196   41,178 Task increment tick - xTickCount: 40
+N00197   42,178 Task increment tick - xTickCount: 41
+N00198   42,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N00201   42,184 TaskDelay for 2 ticks
+N00202   42,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00203   43,178 Task increment tick - xTickCount: 42
+N00204   43,180 TaskIDLE ran for 0,9930 ms.
+           >>>> TaskTsk3 switched in. <<<<
+N00205   43,181 Stream buffer 0x20001AC0 send, BytesSent 12
+N00206   43,183 TaskDelay for 11 ticks
+N00207   43,185 TaskTsk3 ran for 0,0056 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00208   44,178 Task increment tick - xTickCount: 43
+N00209   44,180 TaskIDLE ran for 0,9944 ms.
+           >>>> TaskSign switched in. <<<<
+N00212   44,184 TaskDelay for 2 ticks
+N00213   44,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00214   45,178 Task increment tick - xTickCount: 44
+N00215   46,178 Task increment tick - xTickCount: 45
+N00216   46,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N00219   46,184 TaskDelay for 2 ticks
+N00220   46,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00221   47,178 Task increment tick - xTickCount: 46
+N00223   48,178 Task increment tick - xTickCount: 47
+N00224   48,180 TaskIDLE ran for 1,9931 ms.
+           >>>> TaskSign switched in. <<<<
+N00227   48,184 TaskDelay for 2 ticks
+N00228   48,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00229   49,178 Task increment tick - xTickCount: 48
+N00230   50,178 Task increment tick - xTickCount: 49
+N00231   50,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00234   50,184 TaskDelay for 2 ticks
+N00235   50,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N00236   50,189 QueueSend to QueueTest successful, 1 items in queue
+N00239   50,190 TaskDelay for 50 ticks
+N00240   50,193 TaskTsk1 ran for 0,0061 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00241   51,178 Task increment tick - xTickCount: 50
+N00242   52,178 Task increment tick - xTickCount: 51
+N00243   52,180 TaskIDLE ran for 1,9865 ms.
+           >>>> TaskSign switched in. <<<<
+N00246   52,184 TaskDelay for 2 ticks
+N00247   52,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00248   53,178 Task increment tick - xTickCount: 52
+N00249   54,178 Task increment tick - xTickCount: 53
+N00250   54,180 TaskIDLE ran for 1,9932 ms.
+           >>>> TaskSign switched in. <<<<
+N00253   54,184 TaskDelay for 2 ticks
+N00254   54,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskTsk3 switched in. <<<<
+N00255   54,189 Stream buffer 0x20001AC0 receive, ReceivedLength 20
+N00256   54,190 TaskDelay for 12 ticks
+N00257   54,193 TaskTsk3 ran for 0,0060 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00258   55,178 Task increment tick - xTickCount: 54
+N00259   55,180 TaskIDLE ran for 0,9868 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00260   55,182 QueueReceive from QueueTest successful, ticks to wait 600, 1 items in queue
+N00262   55,182 TaskDelay for 70 ticks
+N00263   55,185 TaskTsk2 ran for 0,0056 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00264   56,178 Task increment tick - xTickCount: 55
+N00265   56,180 TaskIDLE ran for 0,9944 ms.
+           >>>> TaskSign switched in. <<<<
+N00268   56,184 TaskDelay for 2 ticks
+N00269   56,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00270   57,178 Task increment tick - xTickCount: 56
+N00271   58,178 Task increment tick - xTickCount: 57
+N00272   58,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00275   58,184 TaskDelay for 2 ticks
+N00276   58,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00277   59,178 Task increment tick - xTickCount: 58
+N00278   60,178 Task increment tick - xTickCount: 59
+N00279   60,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N00282   60,184 TaskDelay for 2 ticks
+N00283   60,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00284   61,178 Task increment tick - xTickCount: 60
+N00285   62,178 Task increment tick - xTickCount: 61
+N00286   62,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00289   62,184 TaskDelay for 2 ticks
+N00290   62,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00291   63,178 Task increment tick - xTickCount: 62
+N00292   63,180 TaskIDLE ran for 0,9930 ms.
+           >>>> TaskMain switched in. <<<<
+N00294   64,178 Task increment tick - xTickCount: 63
+N00295   64,180 TaskMain ran for 1,0001 ms.
+           >>>> TaskSign switched in. <<<<
+N00298   64,184 TaskDelay for 2 ticks
+N00299   64,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskMain switched in. <<<<
+N00300   65,178 Task increment tick - xTickCount: 64
+N00301   66,178 Task increment tick - xTickCount: 65
+N00302   66,180 TaskMain ran for 1,9932 ms.
+           >>>> TaskSign switched in. <<<<
+N00305   66,184 TaskDelay for 2 ticks
+N00306   66,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskMain switched in. <<<<
+****** [Main: Resuming Tsk1] ******
+****** [Main: Resuming Tsk3] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N00310   66,210 TaskDelay for 30 ticks
+N00311   66,213 TaskMain ran for 0,0260 ms.
+           >>>> TaskTsk3 switched in. <<<<
+N00312   66,215 Stream buffer 0x20001AC0 receive, ReceivedLength 38
+N00313   66,217 TaskDelay for 13 ticks
+N00314   66,219 TaskTsk3 ran for 0,0061 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00315   67,178 Task increment tick - xTickCount: 66
+N00316   68,178 Task increment tick - xTickCount: 67
+N00317   68,180 TaskIDLE ran for 1,9605 ms.
+           >>>> TaskSign switched in. <<<<
+N00320   68,184 TaskDelay for 2 ticks
+N00321   68,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00322   69,178 Task increment tick - xTickCount: 68
+N00323   70,178 Task increment tick - xTickCount: 69
+N00324   70,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N00327   70,184 TaskDelay for 2 ticks
+N00328   70,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00329   71,178 Task increment tick - xTickCount: 70
+N00330   72,178 Task increment tick - xTickCount: 71
+N00331   72,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N00334   72,184 TaskDelay for 2 ticks
+N00335   72,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00336   73,178 Task increment tick - xTickCount: 72
+N00337   74,178 Task increment tick - xTickCount: 73
+N00338   74,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N00341   74,184 TaskDelay for 2 ticks
+N00342   74,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00343   75,178 Task increment tick - xTickCount: 74
+N00344   76,178 Task increment tick - xTickCount: 75
+N00345   76,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00348   76,184 TaskDelay for 2 ticks
+N00349   76,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00350   77,178 Task increment tick - xTickCount: 76
+N00351   78,178 Task increment tick - xTickCount: 77
+N00352   78,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00355   78,184 TaskDelay for 2 ticks
+N00356   78,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00357   79,178 Task increment tick - xTickCount: 78
+N00358   79,180 TaskIDLE ran for 0,9929 ms.
+           >>>> TaskTsk3 switched in. <<<<
+N00359   79,182 Blocking on stream buffer 0x20001AC0 receive
+N00360   79,183 TaskNotifyWait block: TaskTsk3, IndexToWait 0, TicksToWait 22, BitsToClearOnEntry 0x00000000, BitsToClearOnExit 0x00000000
+N00361   79,186 TaskTsk3 ran for 0,0059 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00363   80,178 Task increment tick - xTickCount: 79
+N00364   80,180 TaskIDLE ran for 0,9944 ms.
+           >>>> TaskSign switched in. <<<<
+N00367   80,184 TaskDelay for 2 ticks
+N00368   80,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00369   81,178 Task increment tick - xTickCount: 80
+N00370   82,178 Task increment tick - xTickCount: 81
+N00371   82,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N00374   82,184 TaskDelay for 2 ticks
+N00375   82,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00376   83,178 Task increment tick - xTickCount: 82
+N00377   84,178 Task increment tick - xTickCount: 83
+N00378   84,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N00381   84,184 TaskDelay for 2 ticks
+N00382   84,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00383   85,178 Task increment tick - xTickCount: 84
+N00384   86,178 Task increment tick - xTickCount: 85
+N00385   86,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N00388   86,184 TaskDelay for 2 ticks
+N00389   86,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00390   87,178 Task increment tick - xTickCount: 86
+N00391   88,178 Task increment tick - xTickCount: 87
+N00392   88,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00395   88,184 TaskDelay for 2 ticks
+N00396   88,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00397   89,178 Task increment tick - xTickCount: 88
+N00398   90,178 Task increment tick - xTickCount: 89
+N00399   90,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N00402   90,184 TaskDelay for 2 ticks
+N00403   90,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00404   91,178 Task increment tick - xTickCount: 90
+N00405   92,178 Task increment tick - xTickCount: 91
+N00406   92,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N00409   92,184 TaskDelay for 2 ticks
+N00410   92,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00411   93,178 Task increment tick - xTickCount: 92
+N00412   94,178 Task increment tick - xTickCount: 93
+N00413   94,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N00416   94,184 TaskDelay for 2 ticks
+N00417   94,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00418   95,178 Task increment tick - xTickCount: 94
+N00420   96,178 Task increment tick - xTickCount: 95
+N00421   96,180 TaskIDLE ran for 1,9933 ms.
+           >>>> TaskSign switched in. <<<<
+N00424   96,185 TaskDelay for 2 ticks
+N00425   96,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskMain switched in. <<<<
+N00426   97,178 Task increment tick - xTickCount: 96
+N00427   98,178 Task increment tick - xTickCount: 97
+N00428   98,180 TaskMain ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N00431   98,184 TaskDelay for 2 ticks
+N00432   98,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskMain switched in. <<<<
+N00433   99,178 Task increment tick - xTickCount: 98
+****** [Main: Resuming Tsk1] ******
+****** [Main: Resuming Tsk3] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N00437   99,209 TaskDelay for 30 ticks
+N00438   99,212 TaskMain ran for 1,0254 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00439  100,178 Task increment tick - xTickCount: 99
+N00440  100,180 TaskIDLE ran for 0,9678 ms.
+           >>>> TaskSign switched in. <<<<
+N00443  100,184 TaskDelay for 2 ticks
+N00444  100,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N00445  100,189 QueueSend to QueueTest successful, 1 items in queue
+N00448  100,190 TaskDelay for 50 ticks
+N00449  100,193 TaskTsk1 ran for 0,0058 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00450  101,178 Task increment tick - xTickCount: 100
+N00451  101,180 TaskIDLE ran for 0,9869 ms.
+           >>>> TaskTsk3 switched in. <<<<
+N00452  101,181 TaskNotifyWait: TaskTsk3, IndexToWait 0, TicksToWait 22, BitsToClearOnEntry 0x00000000, BitsToClearOnExit 0x00000000
+N00453  101,181 Stream buffer 0x20001AC0 receive failed
+N00455  101,182 TaskDelay for 30 ticks
+N00456  101,185 TaskTsk3 ran for 0,0052 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00457  102,178 Task increment tick - xTickCount: 101
+N00458  102,180 TaskIDLE ran for 0,9948 ms.
+           >>>> TaskSign switched in. <<<<
+N00461  102,184 TaskDelay for 2 ticks
+N00462  102,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00463  103,178 Task increment tick - xTickCount: 102
+N00464  104,178 Task increment tick - xTickCount: 103
+N00465  104,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00468  104,184 TaskDelay for 2 ticks
+N00469  104,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00470  105,178 Task increment tick - xTickCount: 104
+N00471  106,178 Task increment tick - xTickCount: 105
+N00472  106,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00475  106,184 TaskDelay for 2 ticks
+N00476  106,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00477  107,178 Task increment tick - xTickCount: 106
+N00478  108,178 Task increment tick - xTickCount: 107
+N00479  108,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00482  108,184 TaskDelay for 2 ticks
+N00483  108,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00484  109,178 Task increment tick - xTickCount: 108
+N00485  110,178 Task increment tick - xTickCount: 109
+N00486  110,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N00489  110,184 TaskDelay for 2 ticks
+N00490  110,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00491  111,178 Task increment tick - xTickCount: 110
+N00493  112,178 Task increment tick - xTickCount: 111
+N00494  112,180 TaskIDLE ran for 1,9932 ms.
+           >>>> TaskSign switched in. <<<<
+N00497  112,184 TaskDelay for 2 ticks
+N00498  112,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00499  113,178 Task increment tick - xTickCount: 112
+N00500  114,178 Task increment tick - xTickCount: 113
+N00501  114,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N00504  114,184 TaskDelay for 2 ticks
+N00505  114,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00506  115,178 Task increment tick - xTickCount: 114
+N00507  116,178 Task increment tick - xTickCount: 115
+N00508  116,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00511  116,184 TaskDelay for 2 ticks
+N00512  116,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00513  117,178 Task increment tick - xTickCount: 116
+N00514  118,178 Task increment tick - xTickCount: 117
+N00515  118,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N00518  118,184 TaskDelay for 2 ticks
+N00519  118,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00520  119,178 Task increment tick - xTickCount: 118
+N00521  120,178 Task increment tick - xTickCount: 119
+N00522  120,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N00525  120,184 TaskDelay for 2 ticks
+N00526  120,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00527  121,178 Task increment tick - xTickCount: 120
+N00528  122,178 Task increment tick - xTickCount: 121
+N00529  122,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00532  122,184 TaskDelay for 2 ticks
+N00533  122,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00534  123,178 Task increment tick - xTickCount: 122
+N00535  124,178 Task increment tick - xTickCount: 123
+N00536  124,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00539  124,184 TaskDelay for 2 ticks
+N00540  124,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00541  125,178 Task increment tick - xTickCount: 124
+N00542  125,180 TaskIDLE ran for 0,9928 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00543  125,184 QueueReceive - Task is about to block because it cannot read from a QueueSem1
+N00544  125,188 TaskTsk2 ran for 0,0079 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00545  126,178 Task increment tick - xTickCount: 125
+N00546  126,180 TaskIDLE ran for 0,9921 ms.
+           >>>> TaskSign switched in. <<<<
+N00549  126,184 TaskDelay for 2 ticks
+N00550  126,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00551  127,178 Task increment tick - xTickCount: 126
+N00553  128,178 Task increment tick - xTickCount: 127
+N00554  128,180 TaskIDLE ran for 1,9932 ms.
+           >>>> TaskSign switched in. <<<<
+N00557  128,184 TaskDelay for 2 ticks
+N00558  128,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00559  129,178 Task increment tick - xTickCount: 128
+N00560  129,180 TaskIDLE ran for 0,9925 ms.
+           >>>> TaskMain switched in. <<<<
+N00561  130,178 Task increment tick - xTickCount: 129
+N00562  130,179 TaskMain ran for 0,9998 ms.
+           >>>> TaskSign switched in. <<<<
+N00565  130,184 TaskDelay for 2 ticks
+N00566  130,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskMain switched in. <<<<
+N00567  131,178 Task increment tick - xTickCount: 130
+N00568  132,178 Task increment tick - xTickCount: 131
+N00569  132,180 TaskMain ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N00572  132,184 TaskDelay for 2 ticks
+N00573  132,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskMain switched in. <<<<
+****** [Main: Resuming Tsk1] ******
+****** [Main: Resuming Tsk3] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N00577  132,211 TaskDelay for 30 ticks
+N00578  132,213 TaskMain ran for 0,0267 ms.
+           >>>> TaskTsk3 switched in. <<<<
+****** [Tsk3: Sending notification to Tsk2] ******
+N00580  132,219 TaskNotifyGiveFromISR TaskTsk2: IndexToNotify 0
+N00582  132,220 TaskDelay for 30 ticks
+N00583  132,222 TaskTsk3 ran for 0,0091 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00584  133,178 Task increment tick - xTickCount: 132
+N00585  134,178 Task increment tick - xTickCount: 133
+N00586  134,180 TaskIDLE ran for 1,9572 ms.
+           >>>> TaskSign switched in. <<<<
+N00589  134,184 TaskDelay for 2 ticks
+N00590  134,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00591  135,178 Task increment tick - xTickCount: 134
+N00592  136,178 Task increment tick - xTickCount: 135
+N00593  136,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N00596  136,184 TaskDelay for 2 ticks
+N00597  136,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00598  137,178 Task increment tick - xTickCount: 136
+N00599  138,178 Task increment tick - xTickCount: 137
+N00600  138,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00603  138,184 TaskDelay for 2 ticks
+N00604  138,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00605  139,178 Task increment tick - xTickCount: 138
+N00606  140,178 Task increment tick - xTickCount: 139
+N00607  140,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00610  140,184 TaskDelay for 2 ticks
+N00611  140,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00612  141,178 Task increment tick - xTickCount: 140
+N00613  142,178 Task increment tick - xTickCount: 141
+N00614  142,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N00617  142,184 TaskDelay for 2 ticks
+N00618  142,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00619  143,178 Task increment tick - xTickCount: 142
+N00621  144,178 Task increment tick - xTickCount: 143
+N00622  144,180 TaskIDLE ran for 1,9931 ms.
+           >>>> TaskSign switched in. <<<<
+N00625  144,184 TaskDelay for 2 ticks
+N00626  144,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00627  145,178 Task increment tick - xTickCount: 144
+N00628  146,178 Task increment tick - xTickCount: 145
+N00629  146,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N00632  146,184 TaskDelay for 2 ticks
+N00633  146,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00634  147,178 Task increment tick - xTickCount: 146
+N00635  148,178 Task increment tick - xTickCount: 147
+N00636  148,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N00639  148,184 TaskDelay for 2 ticks
+N00640  148,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00641  149,178 Task increment tick - xTickCount: 148
+N00642  150,178 Task increment tick - xTickCount: 149
+N00643  150,180 TaskIDLE ran for 1,9931 ms.
+           >>>> TaskSign switched in. <<<<
+N00646  150,184 TaskDelay for 2 ticks
+N00647  150,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N00648  150,188 QueueSend to QueueTest successful, 2 items in queue
+N00651  150,190 TaskDelay for 50 ticks
+N00652  150,193 TaskTsk1 ran for 0,0058 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00653  151,178 Task increment tick - xTickCount: 150
+N00654  152,178 Task increment tick - xTickCount: 151
+N00655  152,180 TaskIDLE ran for 1,9869 ms.
+           >>>> TaskSign switched in. <<<<
+N00658  152,184 TaskDelay for 2 ticks
+N00659  152,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00660  153,178 Task increment tick - xTickCount: 152
+N00661  154,178 Task increment tick - xTickCount: 153
+N00662  154,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00665  154,184 TaskDelay for 2 ticks
+N00666  154,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00667  155,178 Task increment tick - xTickCount: 154
+N00668  155,180 TaskIDLE ran for 0,9930 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00669  155,184 QueueReceive from QueueSem1 failed, ticks to wait 0
+N00670  155,185 TaskDelay for 7 ticks
+N00671  155,188 TaskTsk2 ran for 0,0080 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00672  156,178 Task increment tick - xTickCount: 155
+N00673  156,180 TaskIDLE ran for 0,9920 ms.
+           >>>> TaskSign switched in. <<<<
+N00676  156,184 TaskDelay for 2 ticks
+N00677  156,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00678  157,178 Task increment tick - xTickCount: 156
+N00679  158,178 Task increment tick - xTickCount: 157
+N00680  158,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N00683  158,184 TaskDelay for 2 ticks
+N00684  158,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00685  159,178 Task increment tick - xTickCount: 158
+N00687  160,178 Task increment tick - xTickCount: 159
+N00688  160,180 TaskIDLE ran for 1,9932 ms.
+           >>>> TaskSign switched in. <<<<
+N00691  160,184 TaskDelay for 2 ticks
+N00692  160,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00693  161,178 Task increment tick - xTickCount: 160
+N00694  162,178 Task increment tick - xTickCount: 161
+N00695  162,180 TaskIDLE ran for 1,9934 ms.
+           >>>> TaskSign switched in. <<<<
+N00698  162,185 TaskDelay for 2 ticks
+N00699  162,188 TaskSign ran for 0,0070 ms.
+           >>>> TaskMain switched in. <<<<
+N00700  163,178 Task increment tick - xTickCount: 162
+N00701  164,178 Task increment tick - xTickCount: 163
+N00702  164,180 TaskMain ran for 1,9921 ms.
+           >>>> TaskSign switched in. <<<<
+N00705  164,184 TaskDelay for 2 ticks
+N00706  164,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskMain switched in. <<<<
+N00707  165,178 Task increment tick - xTickCount: 164
+****** [Main: Resuming Tsk1] ******
+****** [Main: Resuming Tsk3] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N00711  165,209 TaskDelay for 30 ticks
+N00712  165,212 TaskMain ran for 1,0252 ms.
+           >>>> TaskTsk3 switched in. <<<<
+****** [Tsk3: Sending notification to Tsk2] ******
+N00714  165,217 TaskNotifyGiveFromISR TaskTsk2: IndexToNotify 0
+N00716  165,217 TaskDelay for 30 ticks
+N00717  165,220 TaskTsk3 ran for 0,0082 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00718  166,178 Task increment tick - xTickCount: 165
+N00719  166,180 TaskTsk2 ran for 0,9595 ms.
+           >>>> TaskSign switched in. <<<<
+N00722  166,184 TaskDelay for 2 ticks
+N00723  166,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00724  167,178 Task increment tick - xTickCount: 166
+N00725  168,178 Task increment tick - xTickCount: 167
+N00726  168,180 TaskTsk2 ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N00729  168,184 TaskDelay for 2 ticks
+N00730  168,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00731  169,178 Task increment tick - xTickCount: 168
+N00732  170,178 Task increment tick - xTickCount: 169
+N00733  170,180 TaskTsk2 ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N00736  170,184 TaskDelay for 2 ticks
+N00737  170,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00738  171,178 Task increment tick - xTickCount: 170
+N00739  172,178 Task increment tick - xTickCount: 171
+N00740  172,180 TaskTsk2 ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00743  172,184 TaskDelay for 2 ticks
+N00744  172,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00745  173,178 Task increment tick - xTickCount: 172
+N00746  174,178 Task increment tick - xTickCount: 173
+N00747  174,180 TaskTsk2 ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N00750  174,184 TaskDelay for 2 ticks
+N00751  174,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00752  175,178 Task increment tick - xTickCount: 174
+N00754  176,178 Task increment tick - xTickCount: 175
+N00755  176,180 TaskTsk2 ran for 1,9933 ms.
+           >>>> TaskSign switched in. <<<<
+N00758  176,184 TaskDelay for 2 ticks
+N00759  176,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00760  177,178 Task increment tick - xTickCount: 176
+N00761  178,178 Task increment tick - xTickCount: 177
+N00762  178,180 TaskTsk2 ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N00765  178,184 TaskDelay for 2 ticks
+N00766  178,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00767  179,178 Task increment tick - xTickCount: 178
+N00768  180,178 Task increment tick - xTickCount: 179
+N00769  180,180 TaskTsk2 ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00772  180,184 TaskDelay for 2 ticks
+N00773  180,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00774  180,307 TaskNotifyTake: TaskTsk2, IndexToWait 0, ClearCountOnExit = TRUE, TicksToWait 100
+****** [Tsk2: Received notification from simulated ISR] ******
+N00776  180,309 TaskDelay for 22 ticks
+N00777  180,312 TaskTsk2 ran for 0,1256 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00778  181,178 Task increment tick - xTickCount: 180
+N00779  182,178 Task increment tick - xTickCount: 181
+N00780  182,180 TaskIDLE ran for 1,8674 ms.
+           >>>> TaskSign switched in. <<<<
+N00783  182,184 TaskDelay for 2 ticks
+N00784  182,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00785  183,178 Task increment tick - xTickCount: 182
+N00786  184,178 Task increment tick - xTickCount: 183
+N00787  184,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N00790  184,184 TaskDelay for 2 ticks
+N00791  184,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00792  185,178 Task increment tick - xTickCount: 184
+N00793  186,178 Task increment tick - xTickCount: 185
+N00794  186,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00797  186,184 TaskDelay for 2 ticks
+N00798  186,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00799  187,178 Task increment tick - xTickCount: 186
+N00800  188,178 Task increment tick - xTickCount: 187
+N00801  188,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00804  188,184 TaskDelay for 2 ticks
+N00805  188,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00806  189,178 Task increment tick - xTickCount: 188
+N00807  190,178 Task increment tick - xTickCount: 189
+N00808  190,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00811  190,184 TaskDelay for 2 ticks
+N00812  190,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00813  191,178 Task increment tick - xTickCount: 190
+N00815  192,178 Task increment tick - xTickCount: 191
+N00816  192,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N00819  192,184 TaskDelay for 2 ticks
+N00820  192,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00821  193,178 Task increment tick - xTickCount: 192
+N00822  194,178 Task increment tick - xTickCount: 193
+N00823  194,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N00826  194,184 TaskDelay for 2 ticks
+N00827  194,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00828  195,178 Task increment tick - xTickCount: 194
+N00829  195,180 TaskIDLE ran for 0,9931 ms.
+           >>>> TaskMain switched in. <<<<
+N00830  196,178 Task increment tick - xTickCount: 195
+N00831  196,180 TaskMain ran for 0,9996 ms.
+           >>>> TaskSign switched in. <<<<
+N00834  196,184 TaskDelay for 2 ticks
+N00835  196,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskMain switched in. <<<<
+N00836  197,178 Task increment tick - xTickCount: 196
+N00837  198,178 Task increment tick - xTickCount: 197
+N00838  198,180 TaskMain ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N00841  198,184 TaskDelay for 2 ticks
+N00842  198,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskMain switched in. <<<<
+****** [Main: Resuming Tsk1] ******
+****** [Main: Resuming Tsk3] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N00846  198,210 TaskDelay for 30 ticks
+N00847  198,213 TaskMain ran for 0,0262 ms.
+           >>>> TaskTsk3 switched in. <<<<
+****** [Tsk3: Sending notification to Tsk2] ******
+N00849  198,219 TaskNotifyGiveFromISR TaskTsk2: IndexToNotify 0
+N00851  198,219 TaskDelay for 30 ticks
+N00852  198,222 TaskTsk3 ran for 0,0092 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00853  199,178 Task increment tick - xTickCount: 198
+N00854  200,178 Task increment tick - xTickCount: 199
+N00855  200,180 TaskIDLE ran for 1,9576 ms.
+           >>>> TaskSign switched in. <<<<
+N00858  200,184 TaskDelay for 2 ticks
+N00859  200,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N00860  200,189 QueueSend to QueueTest successful, 3 items in queue
+N00863  200,190 TaskDelay for 50 ticks
+N00864  200,193 TaskTsk1 ran for 0,0058 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00865  201,178 Task increment tick - xTickCount: 200
+N00866  202,178 Task increment tick - xTickCount: 201
+N00867  202,180 TaskIDLE ran for 1,9872 ms.
+           >>>> TaskSign switched in. <<<<
+N00870  202,184 TaskDelay for 2 ticks
+N00871  202,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N00872  202,189 QueueReceive from QueueTest successful, ticks to wait 600, 3 items in queue
+N00874  202,190 TaskDelay for 70 ticks
+N00875  202,193 TaskTsk2 ran for 0,0054 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00876  203,178 Task increment tick - xTickCount: 202
+N00877  204,178 Task increment tick - xTickCount: 203
+N00878  204,180 TaskIDLE ran for 1,9871 ms.
+           >>>> TaskSign switched in. <<<<
+N00881  204,184 TaskDelay for 2 ticks
+N00882  204,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00883  205,178 Task increment tick - xTickCount: 204
+N00884  206,178 Task increment tick - xTickCount: 205
+N00885  206,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00888  206,184 TaskDelay for 2 ticks
+N00889  206,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00890  207,178 Task increment tick - xTickCount: 206
+N00892  208,178 Task increment tick - xTickCount: 207
+N00893  208,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N00896  208,184 TaskDelay for 2 ticks
+N00897  208,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00898  209,178 Task increment tick - xTickCount: 208
+N00899  210,178 Task increment tick - xTickCount: 209
+N00900  210,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N00903  210,184 TaskDelay for 2 ticks
+N00904  210,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00905  211,178 Task increment tick - xTickCount: 210
+N00906  212,178 Task increment tick - xTickCount: 211
+N00907  212,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N00910  212,184 TaskDelay for 2 ticks
+N00911  212,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00912  213,178 Task increment tick - xTickCount: 212
+N00913  214,178 Task increment tick - xTickCount: 213
+N00914  214,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00917  214,184 TaskDelay for 2 ticks
+N00918  214,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00919  215,178 Task increment tick - xTickCount: 214
+N00920  216,178 Task increment tick - xTickCount: 215
+N00921  216,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N00924  216,184 TaskDelay for 2 ticks
+N00925  216,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00926  217,178 Task increment tick - xTickCount: 216
+N00927  218,178 Task increment tick - xTickCount: 217
+N00928  218,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N00931  218,184 TaskDelay for 2 ticks
+N00932  218,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00933  219,178 Task increment tick - xTickCount: 218
+N00934  220,178 Task increment tick - xTickCount: 219
+N00935  220,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N00938  220,184 TaskDelay for 2 ticks
+N00939  220,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00940  221,178 Task increment tick - xTickCount: 220
+N00941  222,178 Task increment tick - xTickCount: 221
+N00942  222,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N00945  222,184 TaskDelay for 2 ticks
+N00946  222,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00947  223,178 Task increment tick - xTickCount: 222
+N00949  224,178 Task increment tick - xTickCount: 223
+N00950  224,180 TaskIDLE ran for 1,9932 ms.
+           >>>> TaskSign switched in. <<<<
+N00953  224,184 TaskDelay for 2 ticks
+N00954  224,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00955  225,178 Task increment tick - xTickCount: 224
+N00956  226,178 Task increment tick - xTickCount: 225
+N00957  226,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N00960  226,184 TaskDelay for 2 ticks
+N00961  226,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00962  227,178 Task increment tick - xTickCount: 226
+N00963  228,178 Task increment tick - xTickCount: 227
+N00964  228,180 TaskIDLE ran for 1,9934 ms.
+           >>>> TaskSign switched in. <<<<
+N00967  228,185 TaskDelay for 2 ticks
+N00968  228,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskMain switched in. <<<<
+N00969  229,178 Task increment tick - xTickCount: 228
+N00970  230,178 Task increment tick - xTickCount: 229
+N00971  230,180 TaskMain ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N00974  230,184 TaskDelay for 2 ticks
+N00975  230,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskMain switched in. <<<<
+N00976  231,178 Task increment tick - xTickCount: 230
+****** [Main: Resuming Tsk1] ******
+****** [Main: Resuming Tsk3] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N00980  231,209 TaskDelay for 30 ticks
+N00981  231,211 TaskMain ran for 1,0248 ms.
+           >>>> TaskTsk3 switched in. <<<<
+****** [Tsk3: Sending notification to Tsk2] ******
+N00983  231,217 TaskNotifyGiveFromISR TaskTsk2: IndexToNotify 0
+N00985  231,218 TaskDelay for 30 ticks
+N00986  231,221 TaskTsk3 ran for 0,0091 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00987  232,178 Task increment tick - xTickCount: 231
+N00988  232,180 TaskIDLE ran for 0,9592 ms.
+           >>>> TaskSign switched in. <<<<
+N00991  232,184 TaskDelay for 2 ticks
+N00992  232,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskIDLE switched in. <<<<
+N00993  233,178 Task increment tick - xTickCount: 232
+N00994  234,178 Task increment tick - xTickCount: 233
+N00995  234,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N00998  234,184 TaskDelay for 2 ticks
+N00999  234,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01000  235,178 Task increment tick - xTickCount: 234
+N01001  236,178 Task increment tick - xTickCount: 235
+N01002  236,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N01005  236,184 TaskDelay for 2 ticks
+N01006  236,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01007  237,178 Task increment tick - xTickCount: 236
+N01008  238,178 Task increment tick - xTickCount: 237
+N01009  238,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N01012  238,184 TaskDelay for 2 ticks
+N01013  238,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01014  239,178 Task increment tick - xTickCount: 238
+N01016  240,178 Task increment tick - xTickCount: 239
+N01017  240,180 TaskIDLE ran for 1,9932 ms.
+           >>>> TaskSign switched in. <<<<
+N01020  240,184 TaskDelay for 2 ticks
+N01021  240,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01022  241,178 Task increment tick - xTickCount: 240
+N01023  242,178 Task increment tick - xTickCount: 241
+N01024  242,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N01027  242,184 TaskDelay for 2 ticks
+N01028  242,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01029  243,178 Task increment tick - xTickCount: 242
+N01030  244,178 Task increment tick - xTickCount: 243
+N01031  244,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N01034  244,184 TaskDelay for 2 ticks
+N01035  244,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01036  245,178 Task increment tick - xTickCount: 244
+N01037  246,178 Task increment tick - xTickCount: 245
+N01038  246,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N01041  246,184 TaskDelay for 2 ticks
+N01042  246,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01043  247,178 Task increment tick - xTickCount: 246
+N01044  248,178 Task increment tick - xTickCount: 247
+N01045  248,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N01048  248,184 TaskDelay for 2 ticks
+N01049  248,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01050  249,178 Task increment tick - xTickCount: 248
+N01051  250,178 Task increment tick - xTickCount: 249
+N01052  250,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N01055  250,184 TaskDelay for 2 ticks
+N01056  250,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N01057  250,188 QueueSend to QueueTest successful, 3 items in queue
+N01060  250,190 TaskDelay for 50 ticks
+N01061  250,193 TaskTsk1 ran for 0,0057 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01062  251,178 Task increment tick - xTickCount: 250
+N01063  252,178 Task increment tick - xTickCount: 251
+N01064  252,180 TaskIDLE ran for 1,9870 ms.
+           >>>> TaskSign switched in. <<<<
+N01067  252,184 TaskDelay for 2 ticks
+N01068  252,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01069  253,178 Task increment tick - xTickCount: 252
+N01070  254,178 Task increment tick - xTickCount: 253
+N01071  254,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N01074  254,184 TaskDelay for 2 ticks
+N01075  254,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01076  255,178 Task increment tick - xTickCount: 254
+N01078  256,178 Task increment tick - xTickCount: 255
+N01079  256,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N01082  256,184 TaskDelay for 2 ticks
+N01083  256,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01084  257,178 Task increment tick - xTickCount: 256
+N01085  258,178 Task increment tick - xTickCount: 257
+N01086  258,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N01089  258,184 TaskDelay for 2 ticks
+N01090  258,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01091  259,178 Task increment tick - xTickCount: 258
+N01092  260,178 Task increment tick - xTickCount: 259
+N01093  260,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N01096  260,184 TaskDelay for 2 ticks
+N01097  260,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01098  261,178 Task increment tick - xTickCount: 260
+N01099  261,180 TaskIDLE ran for 0,9932 ms.
+           >>>> TaskMain switched in. <<<<
+N01100  262,178 Task increment tick - xTickCount: 261
+N01101  262,179 TaskMain ran for 0,9996 ms.
+           >>>> TaskSign switched in. <<<<
+N01104  262,184 TaskDelay for 2 ticks
+N01105  262,186 TaskSign ran for 0,0070 ms.
+           >>>> TaskMain switched in. <<<<
+N01106  263,178 Task increment tick - xTickCount: 262
+N01107  264,178 Task increment tick - xTickCount: 263
+N01108  264,180 TaskMain ran for 1,9932 ms.
+           >>>> TaskSign switched in. <<<<
+N01111  264,184 TaskDelay for 2 ticks
+N01112  264,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskMain switched in. <<<<
+****** [Main: Resuming Tsk1] ******
+****** [Main: Resuming Tsk3] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N01116  264,210 TaskDelay for 30 ticks
+N01117  264,213 TaskMain ran for 0,0263 ms.
+           >>>> TaskTsk3 switched in. <<<<
+****** [Tsk3: Sending notification to Tsk2] ******
+N01119  264,218 TaskNotifyGiveFromISR TaskTsk2: IndexToNotify 0
+N01121  264,219 TaskDelay for 30 ticks
+N01122  264,222 TaskTsk3 ran for 0,0088 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01123  265,178 Task increment tick - xTickCount: 264
+N01124  266,178 Task increment tick - xTickCount: 265
+N01125  266,180 TaskIDLE ran for 1,9578 ms.
+           >>>> TaskSign switched in. <<<<
+N01128  266,184 TaskDelay for 2 ticks
+N01129  266,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01130  267,178 Task increment tick - xTickCount: 266
+N01131  268,178 Task increment tick - xTickCount: 267
+N01132  268,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N01135  268,184 TaskDelay for 2 ticks
+N01136  268,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01137  269,178 Task increment tick - xTickCount: 268
+N01138  270,178 Task increment tick - xTickCount: 269
+N01139  270,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N01142  270,184 TaskDelay for 2 ticks
+N01143  270,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01144  271,178 Task increment tick - xTickCount: 270
+N01146  272,178 Task increment tick - xTickCount: 271
+N01147  272,180 TaskIDLE ran for 1,9936 ms.
+           >>>> TaskSign switched in. <<<<
+N01150  272,184 TaskDelay for 2 ticks
+N01151  272,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01152  272,191 QueueReceive - Task is about to block because it cannot read from a QueueSem1
+N01153  272,195 TaskTsk2 ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01154  273,178 Task increment tick - xTickCount: 272
+N01155  274,178 Task increment tick - xTickCount: 273
+N01156  274,180 TaskIDLE ran for 1,9848 ms.
+           >>>> TaskSign switched in. <<<<
+N01159  274,184 TaskDelay for 2 ticks
+N01160  274,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01161  275,178 Task increment tick - xTickCount: 274
+N01162  276,178 Task increment tick - xTickCount: 275
+N01163  276,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N01166  276,184 TaskDelay for 2 ticks
+N01167  276,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01168  277,178 Task increment tick - xTickCount: 276
+N01169  278,178 Task increment tick - xTickCount: 277
+N01170  278,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N01173  278,184 TaskDelay for 2 ticks
+N01174  278,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01175  279,178 Task increment tick - xTickCount: 278
+N01176  280,178 Task increment tick - xTickCount: 279
+N01177  280,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N01180  280,184 TaskDelay for 2 ticks
+N01181  280,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01182  281,178 Task increment tick - xTickCount: 280
+N01183  282,178 Task increment tick - xTickCount: 281
+N01184  282,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N01187  282,184 TaskDelay for 2 ticks
+N01188  282,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01189  283,178 Task increment tick - xTickCount: 282
+N01190  284,178 Task increment tick - xTickCount: 283
+N01191  284,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N01194  284,184 TaskDelay for 2 ticks
+N01195  284,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01196  285,178 Task increment tick - xTickCount: 284
+N01197  286,178 Task increment tick - xTickCount: 285
+N01198  286,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N01201  286,184 TaskDelay for 2 ticks
+N01202  286,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01203  287,178 Task increment tick - xTickCount: 286
+N01205  288,178 Task increment tick - xTickCount: 287
+N01206  288,180 TaskIDLE ran for 1,9931 ms.
+           >>>> TaskSign switched in. <<<<
+N01209  288,184 TaskDelay for 2 ticks
+N01210  288,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01211  289,178 Task increment tick - xTickCount: 288
+N01212  290,178 Task increment tick - xTickCount: 289
+N01213  290,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N01216  290,184 TaskDelay for 2 ticks
+N01217  290,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01218  291,178 Task increment tick - xTickCount: 290
+N01219  292,178 Task increment tick - xTickCount: 291
+N01220  292,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N01223  292,184 TaskDelay for 2 ticks
+N01224  292,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01225  293,178 Task increment tick - xTickCount: 292
+N01226  294,178 Task increment tick - xTickCount: 293
+N01227  294,180 TaskIDLE ran for 1,9932 ms.
+           >>>> TaskSign switched in. <<<<
+N01230  294,184 TaskDelay for 2 ticks
+N01231  294,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskMain switched in. <<<<
+N01232  295,178 Task increment tick - xTickCount: 294
+N01233  296,178 Task increment tick - xTickCount: 295
+N01234  296,180 TaskMain ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01237  296,184 TaskDelay for 2 ticks
+N01238  296,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskMain switched in. <<<<
+N01239  297,178 Task increment tick - xTickCount: 296
+****** [Main: Resuming Tsk1] ******
+****** [Main: Resuming Tsk3] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N01243  297,209 TaskDelay for 30 ticks
+N01244  297,211 TaskMain ran for 1,0248 ms.
+           >>>> TaskTsk3 switched in. <<<<
+****** [Tsk3: Sending notification to Tsk2] ******
+N01246  297,217 TaskNotifyGiveFromISR TaskTsk2: IndexToNotify 0
+N01248  297,218 TaskDelay for 30 ticks
+N01249  297,220 TaskTsk3 ran for 0,0091 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01250  298,178 Task increment tick - xTickCount: 297
+N01251  298,180 TaskIDLE ran for 0,9593 ms.
+           >>>> TaskSign switched in. <<<<
+N01254  298,184 TaskDelay for 2 ticks
+N01255  298,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01256  299,178 Task increment tick - xTickCount: 298
+N01257  300,178 Task increment tick - xTickCount: 299
+N01258  300,180 TaskIDLE ran for 1,9931 ms.
+           >>>> TaskSign switched in. <<<<
+N01261  300,184 TaskDelay for 2 ticks
+N01262  300,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N01263  300,189 QueueSend to QueueTest successful, 4 items in queue
+N01266  300,190 TaskDelay for 50 ticks
+N01267  300,193 TaskTsk1 ran for 0,0058 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01268  301,178 Task increment tick - xTickCount: 300
+N01269  302,178 Task increment tick - xTickCount: 301
+N01270  302,180 TaskIDLE ran for 1,9872 ms.
+           >>>> TaskSign switched in. <<<<
+N01273  302,184 TaskDelay for 2 ticks
+N01274  302,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01275  302,192 QueueReceive from QueueSem1 failed, ticks to wait 0
+N01276  302,192 TaskDelay for 7 ticks
+N01277  302,195 TaskTsk2 ran for 0,0078 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01278  303,178 Task increment tick - xTickCount: 302
+N01280  304,178 Task increment tick - xTickCount: 303
+N01281  304,180 TaskIDLE ran for 1,9849 ms.
+           >>>> TaskSign switched in. <<<<
+N01284  304,184 TaskDelay for 2 ticks
+N01285  304,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01286  305,178 Task increment tick - xTickCount: 304
+N01287  306,178 Task increment tick - xTickCount: 305
+N01288  306,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N01291  306,184 TaskDelay for 2 ticks
+N01292  306,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01293  307,178 Task increment tick - xTickCount: 306
+N01294  308,178 Task increment tick - xTickCount: 307
+N01295  308,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N01298  308,184 TaskDelay for 2 ticks
+N01299  308,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01300  309,178 Task increment tick - xTickCount: 308
+N01301  309,180 TaskIDLE ran for 0,9928 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01302  310,178 Task increment tick - xTickCount: 309
+N01303  310,180 TaskTsk2 ran for 0,9999 ms.
+           >>>> TaskSign switched in. <<<<
+N01306  310,184 TaskDelay for 2 ticks
+N01307  310,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01308  311,178 Task increment tick - xTickCount: 310
+N01309  312,178 Task increment tick - xTickCount: 311
+N01310  312,180 TaskTsk2 ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N01313  312,184 TaskDelay for 2 ticks
+N01314  312,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01315  313,178 Task increment tick - xTickCount: 312
+N01316  314,178 Task increment tick - xTickCount: 313
+N01317  314,180 TaskTsk2 ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N01320  314,184 TaskDelay for 2 ticks
+N01321  314,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01322  315,178 Task increment tick - xTickCount: 314
+N01323  316,178 Task increment tick - xTickCount: 315
+N01324  316,180 TaskTsk2 ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N01327  316,184 TaskDelay for 2 ticks
+N01328  316,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01329  317,178 Task increment tick - xTickCount: 316
+N01330  318,178 Task increment tick - xTickCount: 317
+N01331  318,180 TaskTsk2 ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N01334  318,184 TaskDelay for 2 ticks
+N01335  318,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01336  319,178 Task increment tick - xTickCount: 318
+N01338  320,178 Task increment tick - xTickCount: 319
+N01339  320,180 TaskTsk2 ran for 1,9932 ms.
+           >>>> TaskSign switched in. <<<<
+N01342  320,184 TaskDelay for 2 ticks
+N01343  320,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01344  321,178 Task increment tick - xTickCount: 320
+N01345  322,178 Task increment tick - xTickCount: 321
+N01346  322,180 TaskTsk2 ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N01349  322,184 TaskDelay for 2 ticks
+N01350  322,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01351  323,178 Task increment tick - xTickCount: 322
+N01352  324,178 Task increment tick - xTickCount: 323
+N01353  324,180 TaskTsk2 ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N01356  324,184 TaskDelay for 2 ticks
+N01357  324,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01358  324,267 TaskNotifyTake: TaskTsk2, IndexToWait 0, ClearCountOnExit = TRUE, TicksToWait 100
+****** [Tsk2: Received notification from simulated ISR] ******
+N01360  324,270 TaskDelay for 22 ticks
+N01361  324,273 TaskTsk2 ran for 0,0857 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01362  325,178 Task increment tick - xTickCount: 324
+N01363  326,178 Task increment tick - xTickCount: 325
+N01364  326,180 TaskIDLE ran for 1,9071 ms.
+           >>>> TaskSign switched in. <<<<
+N01367  326,184 TaskDelay for 2 ticks
+N01368  326,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01369  327,178 Task increment tick - xTickCount: 326
+N01370  327,180 TaskIDLE ran for 0,9931 ms.
+           >>>> TaskMain switched in. <<<<
+N01371  328,178 Task increment tick - xTickCount: 327
+N01372  328,179 TaskMain ran for 0,9995 ms.
+           >>>> TaskSign switched in. <<<<
+N01375  328,184 TaskDelay for 2 ticks
+N01376  328,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskMain switched in. <<<<
+N01377  329,178 Task increment tick - xTickCount: 328
+N01378  330,178 Task increment tick - xTickCount: 329
+N01379  330,180 TaskMain ran for 1,9931 ms.
+           >>>> TaskSign switched in. <<<<
+N01382  330,184 TaskDelay for 2 ticks
+N01383  330,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskMain switched in. <<<<
+****** [Main: Resuming Tsk1] ******
+****** [Main: Resuming Tsk3] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N01387  330,210 TaskDelay for 30 ticks
+N01388  330,213 TaskMain ran for 0,0264 ms.
+           >>>> TaskTsk3 switched in. <<<<
+****** [Tsk3: Sending notification to Tsk2] ******
+N01390  330,218 TaskNotifyGiveFromISR TaskTsk2: IndexToNotify 0
+N01392  330,219 TaskDelay for 30 ticks
+N01393  330,222 TaskTsk3 ran for 0,0090 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01394  331,178 Task increment tick - xTickCount: 330
+N01395  332,178 Task increment tick - xTickCount: 331
+N01396  332,180 TaskIDLE ran for 1,9576 ms.
+           >>>> TaskSign switched in. <<<<
+N01399  332,184 TaskDelay for 2 ticks
+N01400  332,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01401  333,178 Task increment tick - xTickCount: 332
+N01402  334,178 Task increment tick - xTickCount: 333
+N01403  334,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N01406  334,184 TaskDelay for 2 ticks
+N01407  334,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01408  335,178 Task increment tick - xTickCount: 334
+N01410  336,178 Task increment tick - xTickCount: 335
+N01411  336,180 TaskIDLE ran for 1,9933 ms.
+           >>>> TaskSign switched in. <<<<
+N01414  336,184 TaskDelay for 2 ticks
+N01415  336,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01416  337,178 Task increment tick - xTickCount: 336
+N01417  338,178 Task increment tick - xTickCount: 337
+N01418  338,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N01421  338,184 TaskDelay for 2 ticks
+N01422  338,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01423  339,178 Task increment tick - xTickCount: 338
+N01424  340,178 Task increment tick - xTickCount: 339
+N01425  340,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N01428  340,184 TaskDelay for 2 ticks
+N01429  340,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01430  341,178 Task increment tick - xTickCount: 340
+N01431  342,178 Task increment tick - xTickCount: 341
+N01432  342,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N01435  342,184 TaskDelay for 2 ticks
+N01436  342,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01437  343,178 Task increment tick - xTickCount: 342
+N01438  344,178 Task increment tick - xTickCount: 343
+N01439  344,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N01442  344,184 TaskDelay for 2 ticks
+N01443  344,187 TaskSign ran for 0,0070 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01444  345,178 Task increment tick - xTickCount: 344
+N01445  346,178 Task increment tick - xTickCount: 345
+N01446  346,180 TaskIDLE ran for 1,9933 ms.
+           >>>> TaskSign switched in. <<<<
+N01449  346,184 TaskDelay for 2 ticks
+N01450  346,187 TaskSign ran for 0,0069 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01451  346,189 QueueReceive from QueueTest successful, ticks to wait 600, 4 items in queue
+N01453  346,189 TaskDelay for 70 ticks
+N01454  346,192 TaskTsk2 ran for 0,0054 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01455  347,178 Task increment tick - xTickCount: 346
+N01456  348,178 Task increment tick - xTickCount: 347
+N01457  348,180 TaskIDLE ran for 1,9874 ms.
+           >>>> TaskSign switched in. <<<<
+N01460  348,184 TaskDelay for 2 ticks
+N01461  348,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01462  349,178 Task increment tick - xTickCount: 348
+N01463  350,178 Task increment tick - xTickCount: 349
+N01464  350,180 TaskIDLE ran for 1,9932 ms.
+           >>>> TaskSign switched in. <<<<
+N01467  350,184 TaskDelay for 2 ticks
+N01468  350,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N01469  350,188 QueueSend to QueueTest successful, 4 items in queue
+N01472  350,190 TaskDelay for 50 ticks
+N01473  350,193 TaskTsk1 ran for 0,0056 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01474  351,178 Task increment tick - xTickCount: 350
+N01476  352,178 Task increment tick - xTickCount: 351
+N01477  352,180 TaskIDLE ran for 1,9874 ms.
+           >>>> TaskSign switched in. <<<<
+N01480  352,184 TaskDelay for 2 ticks
+N01481  352,187 TaskSign ran for 0,0071 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01482  353,178 Task increment tick - xTickCount: 352
+N01483  354,178 Task increment tick - xTickCount: 353
+N01484  354,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N01487  354,184 TaskDelay for 2 ticks
+N01488  354,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01489  355,178 Task increment tick - xTickCount: 354
+N01490  356,178 Task increment tick - xTickCount: 355
+N01491  356,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N01494  356,184 TaskDelay for 2 ticks
+N01495  356,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01496  357,178 Task increment tick - xTickCount: 356
+N01497  358,178 Task increment tick - xTickCount: 357
+N01498  358,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N01501  358,184 TaskDelay for 2 ticks
+N01502  358,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01503  359,178 Task increment tick - xTickCount: 358
+N01504  360,178 Task increment tick - xTickCount: 359
+N01505  360,180 TaskIDLE ran for 1,9932 ms.
+           >>>> TaskSign switched in. <<<<
+N01508  360,185 TaskDelay for 2 ticks
+N01509  360,188 TaskSign ran for 0,0077 ms.
+           >>>> TaskMain switched in. <<<<
+N01510  361,178 Task increment tick - xTickCount: 360
+N01511  362,178 Task increment tick - xTickCount: 361
+N01512  362,180 TaskMain ran for 1,9917 ms.
+           >>>> TaskSign switched in. <<<<
+N01515  362,184 TaskDelay for 2 ticks
+N01516  362,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskMain switched in. <<<<
+N01517  363,178 Task increment tick - xTickCount: 362
+****** [Main: Resuming Tsk1] ******
+****** [Main: Resuming Tsk3] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N01521  363,210 TaskDelay for 30 ticks
+N01522  363,212 TaskMain ran for 1,0254 ms.
+           >>>> TaskTsk3 switched in. <<<<
+****** [Tsk3: Sending notification to Tsk2] ******
+N01524  363,218 TaskNotifyGiveFromISR TaskTsk2: IndexToNotify 0
+****** [Tsk3: Finished, suspending myself] ******
+N01526  363,221 TaskSuspend TaskTsk3
+N01527  363,223 TaskTsk3 ran for 0,0106 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01528  364,178 Task increment tick - xTickCount: 363
+N01529  364,180 TaskIDLE ran for 0,9568 ms.
+           >>>> TaskSign switched in. <<<<
+N01532  364,184 TaskDelay for 2 ticks
+N01533  364,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01534  365,178 Task increment tick - xTickCount: 364
+N01535  366,178 Task increment tick - xTickCount: 365
+N01536  366,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N01539  366,184 TaskDelay for 2 ticks
+N01540  366,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01541  367,178 Task increment tick - xTickCount: 366
+N01543  368,178 Task increment tick - xTickCount: 367
+N01544  368,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N01547  368,185 TaskDelay for 2 ticks
+N01548  368,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01549  369,178 Task increment tick - xTickCount: 368
+N01550  370,178 Task increment tick - xTickCount: 369
+N01551  370,180 TaskIDLE ran for 1,9921 ms.
+           >>>> TaskSign switched in. <<<<
+N01554  370,184 TaskDelay for 2 ticks
+N01555  370,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01556  371,178 Task increment tick - xTickCount: 370
+N01557  372,178 Task increment tick - xTickCount: 371
+N01558  372,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N01561  372,184 TaskDelay for 2 ticks
+N01562  372,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01563  373,178 Task increment tick - xTickCount: 372
+N01564  374,178 Task increment tick - xTickCount: 373
+N01565  374,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N01568  374,184 TaskDelay for 2 ticks
+N01569  374,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01570  375,178 Task increment tick - xTickCount: 374
+N01571  376,178 Task increment tick - xTickCount: 375
+N01572  376,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N01575  376,184 TaskDelay for 2 ticks
+N01576  376,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01577  377,178 Task increment tick - xTickCount: 376
+N01578  378,178 Task increment tick - xTickCount: 377
+N01579  378,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01582  378,184 TaskDelay for 2 ticks
+N01583  378,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01584  379,178 Task increment tick - xTickCount: 378
+N01585  380,178 Task increment tick - xTickCount: 379
+N01586  380,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01589  380,184 TaskDelay for 2 ticks
+N01590  380,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01591  381,178 Task increment tick - xTickCount: 380
+N01592  382,178 Task increment tick - xTickCount: 381
+N01593  382,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N01596  382,184 TaskDelay for 2 ticks
+N01597  382,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01598  383,178 Task increment tick - xTickCount: 382
+N01600  384,178 Task increment tick - xTickCount: 383
+N01601  384,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N01604  384,184 TaskDelay for 2 ticks
+N01605  384,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01606  385,178 Task increment tick - xTickCount: 384
+N01607  386,178 Task increment tick - xTickCount: 385
+N01608  386,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N01611  386,184 TaskDelay for 2 ticks
+N01612  386,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01613  387,178 Task increment tick - xTickCount: 386
+N01614  388,178 Task increment tick - xTickCount: 387
+N01615  388,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01618  388,184 TaskDelay for 2 ticks
+N01619  388,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01620  389,178 Task increment tick - xTickCount: 388
+N01621  390,178 Task increment tick - xTickCount: 389
+N01622  390,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01625  390,184 TaskDelay for 2 ticks
+N01626  390,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01627  391,178 Task increment tick - xTickCount: 390
+N01628  392,178 Task increment tick - xTickCount: 391
+N01629  392,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01632  392,184 TaskDelay for 2 ticks
+N01633  392,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01634  393,178 Task increment tick - xTickCount: 392
+N01635  393,180 TaskIDLE ran for 0,9925 ms.
+           >>>> TaskMain switched in. <<<<
+N01636  394,178 Task increment tick - xTickCount: 393
+N01637  394,179 TaskMain ran for 0,9998 ms.
+           >>>> TaskSign switched in. <<<<
+N01640  394,184 TaskDelay for 2 ticks
+N01641  394,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskMain switched in. <<<<
+N01642  395,178 Task increment tick - xTickCount: 394
+N01643  396,178 Task increment tick - xTickCount: 395
+N01644  396,180 TaskMain ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N01647  396,184 TaskDelay for 2 ticks
+N01648  396,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskMain switched in. <<<<
+****** [Main: Resuming Tsk1] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N01651  396,211 TaskDelay for 30 ticks
+N01652  396,213 TaskMain ran for 0,0262 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01653  397,178 Task increment tick - xTickCount: 396
+N01654  398,178 Task increment tick - xTickCount: 397
+N01655  398,180 TaskIDLE ran for 1,9663 ms.
+           >>>> TaskSign switched in. <<<<
+N01658  398,184 TaskDelay for 2 ticks
+N01659  398,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01660  399,178 Task increment tick - xTickCount: 398
+N01662  400,178 Task increment tick - xTickCount: 399
+N01663  400,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N01666  400,185 TaskDelay for 2 ticks
+N01667  400,188 TaskSign ran for 0,0074 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N01668  400,189 QueueSend to QueueTest successful, 5 items in queue
+N01671  400,190 TaskDelay for 50 ticks
+N01672  400,193 TaskTsk1 ran for 0,0057 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01673  401,178 Task increment tick - xTickCount: 400
+N01674  402,178 Task increment tick - xTickCount: 401
+N01675  402,180 TaskIDLE ran for 1,9864 ms.
+           >>>> TaskSign switched in. <<<<
+N01678  402,184 TaskDelay for 2 ticks
+N01679  402,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01680  403,178 Task increment tick - xTickCount: 402
+N01681  404,178 Task increment tick - xTickCount: 403
+N01682  404,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01685  404,184 TaskDelay for 2 ticks
+N01686  404,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01687  405,178 Task increment tick - xTickCount: 404
+N01688  406,178 Task increment tick - xTickCount: 405
+N01689  406,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01692  406,184 TaskDelay for 2 ticks
+N01693  406,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01694  407,178 Task increment tick - xTickCount: 406
+N01695  408,178 Task increment tick - xTickCount: 407
+N01696  408,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01699  408,184 TaskDelay for 2 ticks
+N01700  408,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01701  409,178 Task increment tick - xTickCount: 408
+N01702  410,178 Task increment tick - xTickCount: 409
+N01703  410,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N01706  410,184 TaskDelay for 2 ticks
+N01707  410,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01708  411,178 Task increment tick - xTickCount: 410
+N01709  412,178 Task increment tick - xTickCount: 411
+N01710  412,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01713  412,184 TaskDelay for 2 ticks
+N01714  412,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01715  413,178 Task increment tick - xTickCount: 412
+N01716  414,178 Task increment tick - xTickCount: 413
+N01717  414,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01720  414,184 TaskDelay for 2 ticks
+N01721  414,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01722  415,178 Task increment tick - xTickCount: 414
+N01724  416,178 Task increment tick - xTickCount: 415
+N01725  416,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N01728  416,185 TaskDelay for 2 ticks
+N01729  416,188 TaskSign ran for 0,0075 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01730  416,191 QueueReceive - Task is about to block because it cannot read from a QueueSem1
+N01731  416,195 TaskTsk2 ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01732  417,178 Task increment tick - xTickCount: 416
+N01733  418,178 Task increment tick - xTickCount: 417
+N01734  418,180 TaskIDLE ran for 1,9844 ms.
+           >>>> TaskSign switched in. <<<<
+N01737  418,184 TaskDelay for 2 ticks
+N01738  418,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01739  419,178 Task increment tick - xTickCount: 418
+N01740  420,178 Task increment tick - xTickCount: 419
+N01741  420,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01744  420,184 TaskDelay for 2 ticks
+N01745  420,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01746  421,178 Task increment tick - xTickCount: 420
+N01747  422,178 Task increment tick - xTickCount: 421
+N01748  422,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N01751  422,184 TaskDelay for 2 ticks
+N01752  422,187 TaskSign ran for 0,0077 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01753  423,178 Task increment tick - xTickCount: 422
+N01754  424,178 Task increment tick - xTickCount: 423
+N01755  424,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N01758  424,184 TaskDelay for 2 ticks
+N01759  424,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01760  425,178 Task increment tick - xTickCount: 424
+N01761  426,178 Task increment tick - xTickCount: 425
+N01762  426,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N01765  426,185 TaskDelay for 2 ticks
+N01766  426,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskMain switched in. <<<<
+N01767  427,178 Task increment tick - xTickCount: 426
+N01768  428,178 Task increment tick - xTickCount: 427
+N01769  428,180 TaskMain ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N01772  428,184 TaskDelay for 2 ticks
+N01773  428,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskMain switched in. <<<<
+N01774  429,178 Task increment tick - xTickCount: 428
+****** [Main: Resuming Tsk1] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N01777  429,209 TaskDelay for 30 ticks
+N01778  429,212 TaskMain ran for 1,0250 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01779  430,178 Task increment tick - xTickCount: 429
+N01780  430,180 TaskIDLE ran for 0,9676 ms.
+           >>>> TaskSign switched in. <<<<
+N01783  430,184 TaskDelay for 2 ticks
+N01784  430,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01785  431,178 Task increment tick - xTickCount: 430
+N01787  432,178 Task increment tick - xTickCount: 431
+N01788  432,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N01791  432,185 TaskDelay for 2 ticks
+N01792  432,188 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01793  433,178 Task increment tick - xTickCount: 432
+N01794  434,178 Task increment tick - xTickCount: 433
+N01795  434,180 TaskIDLE ran for 1,9920 ms.
+           >>>> TaskSign switched in. <<<<
+N01798  434,184 TaskDelay for 2 ticks
+N01799  434,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01800  435,178 Task increment tick - xTickCount: 434
+N01801  436,178 Task increment tick - xTickCount: 435
+N01802  436,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01805  436,184 TaskDelay for 2 ticks
+N01806  436,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01807  437,178 Task increment tick - xTickCount: 436
+N01808  438,178 Task increment tick - xTickCount: 437
+N01809  438,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01812  438,184 TaskDelay for 2 ticks
+N01813  438,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01814  439,178 Task increment tick - xTickCount: 438
+N01815  440,178 Task increment tick - xTickCount: 439
+N01816  440,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N01819  440,184 TaskDelay for 2 ticks
+N01820  440,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01821  441,178 Task increment tick - xTickCount: 440
+N01822  442,178 Task increment tick - xTickCount: 441
+N01823  442,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N01826  442,184 TaskDelay for 2 ticks
+N01827  442,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01828  443,178 Task increment tick - xTickCount: 442
+N01829  444,178 Task increment tick - xTickCount: 443
+N01830  444,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01833  444,184 TaskDelay for 2 ticks
+N01834  444,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01835  445,178 Task increment tick - xTickCount: 444
+N01836  446,178 Task increment tick - xTickCount: 445
+N01837  446,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N01840  446,185 TaskDelay for 2 ticks
+N01841  446,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01842  446,192 QueueReceive from QueueSem1 failed, ticks to wait 0
+N01843  446,192 TaskDelay for 7 ticks
+N01844  446,195 TaskTsk2 ran for 0,0079 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01845  447,178 Task increment tick - xTickCount: 446
+N01847  448,178 Task increment tick - xTickCount: 447
+N01848  448,180 TaskIDLE ran for 1,9847 ms.
+           >>>> TaskSign switched in. <<<<
+N01851  448,184 TaskDelay for 2 ticks
+N01852  448,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01853  449,178 Task increment tick - xTickCount: 448
+N01854  450,178 Task increment tick - xTickCount: 449
+N01855  450,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N01858  450,184 TaskDelay for 2 ticks
+N01859  450,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N01860  450,191 QueueSend - Task is about to block because it cannot write to a QueueTest: copy position = queueSEND_TO_BACK
+N01861  450,195 TaskTsk1 ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01862  451,178 Task increment tick - xTickCount: 450
+N01863  452,178 Task increment tick - xTickCount: 451
+N01864  452,180 TaskIDLE ran for 1,9848 ms.
+           >>>> TaskSign switched in. <<<<
+N01867  452,184 TaskDelay for 2 ticks
+N01868  452,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01869  453,178 Task increment tick - xTickCount: 452
+N01870  453,180 TaskIDLE ran for 0,9926 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01871  454,178 Task increment tick - xTickCount: 453
+N01872  454,179 TaskTsk2 ran for 0,9998 ms.
+           >>>> TaskSign switched in. <<<<
+N01875  454,184 TaskDelay for 2 ticks
+N01876  454,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01877  455,178 Task increment tick - xTickCount: 454
+N01878  456,178 Task increment tick - xTickCount: 455
+N01879  456,180 TaskTsk2 ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N01882  456,184 TaskDelay for 2 ticks
+N01883  456,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01884  457,178 Task increment tick - xTickCount: 456
+N01885  458,178 Task increment tick - xTickCount: 457
+N01886  458,180 TaskTsk2 ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N01889  458,184 TaskDelay for 2 ticks
+N01890  458,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01891  459,178 Task increment tick - xTickCount: 458
+N01892  459,180 TaskTsk2 ran for 0,9928 ms.
+           >>>> TaskMain switched in. <<<<
+N01893  460,178 Task increment tick - xTickCount: 459
+N01894  460,179 TaskMain ran for 0,9998 ms.
+           >>>> TaskSign switched in. <<<<
+N01897  460,184 TaskDelay for 2 ticks
+N01898  460,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskMain switched in. <<<<
+N01899  461,178 Task increment tick - xTickCount: 460
+N01900  462,178 Task increment tick - xTickCount: 461
+N01901  462,180 TaskMain ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N01904  462,184 TaskDelay for 2 ticks
+N01905  462,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskMain switched in. <<<<
+****** [Main: Resuming Tsk1] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N01908  462,210 TaskDelay for 30 ticks
+N01909  462,213 TaskMain ran for 0,0260 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01910  463,178 Task increment tick - xTickCount: 462
+N01912  464,178 Task increment tick - xTickCount: 463
+N01913  464,180 TaskTsk2 ran for 1,9669 ms.
+           >>>> TaskSign switched in. <<<<
+N01916  464,185 TaskDelay for 2 ticks
+N01917  464,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01918  465,178 Task increment tick - xTickCount: 464
+N01919  466,178 Task increment tick - xTickCount: 465
+N01920  466,180 TaskTsk2 ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N01923  466,184 TaskDelay for 2 ticks
+N01924  466,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01925  467,178 Task increment tick - xTickCount: 466
+N01926  468,178 Task increment tick - xTickCount: 467
+N01927  468,180 TaskTsk2 ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N01930  468,184 TaskDelay for 2 ticks
+N01931  468,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01932  469,178 Task increment tick - xTickCount: 468
+N01933  470,178 Task increment tick - xTickCount: 469
+N01934  470,180 TaskTsk2 ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N01937  470,184 TaskDelay for 2 ticks
+N01938  470,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N01939  471,178 Task increment tick - xTickCount: 470
+N01940  471,295 TaskNotifyTake: TaskTsk2, IndexToWait 0, ClearCountOnExit = TRUE, TicksToWait 100
+****** [Tsk2: Received notification from simulated ISR] ******
+N01942  471,298 TaskDelay for 22 ticks
+N01943  471,300 TaskTsk2 ran for 1,1133 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01944  472,178 Task increment tick - xTickCount: 471
+N01945  472,180 TaskIDLE ran for 0,8791 ms.
+           >>>> TaskSign switched in. <<<<
+N01948  472,184 TaskDelay for 2 ticks
+N01949  472,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01950  473,178 Task increment tick - xTickCount: 472
+N01951  474,178 Task increment tick - xTickCount: 473
+N01952  474,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01955  474,184 TaskDelay for 2 ticks
+N01956  474,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01957  475,178 Task increment tick - xTickCount: 474
+N01958  476,178 Task increment tick - xTickCount: 475
+N01959  476,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01962  476,184 TaskDelay for 2 ticks
+N01963  476,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01964  477,178 Task increment tick - xTickCount: 476
+N01965  478,178 Task increment tick - xTickCount: 477
+N01966  478,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N01969  478,184 TaskDelay for 2 ticks
+N01970  478,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01971  479,178 Task increment tick - xTickCount: 478
+N01973  480,178 Task increment tick - xTickCount: 479
+N01974  480,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N01977  480,185 TaskDelay for 2 ticks
+N01978  480,188 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01979  481,178 Task increment tick - xTickCount: 480
+N01980  482,178 Task increment tick - xTickCount: 481
+N01981  482,180 TaskIDLE ran for 1,9921 ms.
+           >>>> TaskSign switched in. <<<<
+N01984  482,184 TaskDelay for 2 ticks
+N01985  482,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01986  483,178 Task increment tick - xTickCount: 482
+N01987  484,178 Task increment tick - xTickCount: 483
+N01988  484,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N01991  484,184 TaskDelay for 2 ticks
+N01992  484,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N01993  485,178 Task increment tick - xTickCount: 484
+N01994  486,178 Task increment tick - xTickCount: 485
+N01995  486,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N01998  486,184 TaskDelay for 2 ticks
+N01999  486,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02000  487,178 Task increment tick - xTickCount: 486
+N02001  488,178 Task increment tick - xTickCount: 487
+N02002  488,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02005  488,184 TaskDelay for 2 ticks
+N02006  488,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02007  489,178 Task increment tick - xTickCount: 488
+N02008  490,178 Task increment tick - xTickCount: 489
+N02009  490,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N02012  490,184 TaskDelay for 2 ticks
+N02013  490,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02014  491,178 Task increment tick - xTickCount: 490
+N02015  492,178 Task increment tick - xTickCount: 491
+N02016  492,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N02019  492,185 TaskDelay for 2 ticks
+N02020  492,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskMain switched in. <<<<
+N02021  493,178 Task increment tick - xTickCount: 492
+N02022  494,178 Task increment tick - xTickCount: 493
+N02023  494,179 TaskMain ran for 1,9921 ms.
+           >>>> TaskSign switched in. <<<<
+N02026  494,184 TaskDelay for 2 ticks
+N02027  494,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskMain switched in. <<<<
+N02028  495,178 Task increment tick - xTickCount: 494
+****** [Main: Resuming Tsk1] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N02031  495,210 TaskDelay for 30 ticks
+N02032  495,212 TaskMain ran for 1,0253 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N02033  495,214 QueueReceive from QueueTest successful, ticks to wait 600, 5 items in queue
+N02034  495,216 TaskTsk2 ran for 0,0037 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N02035  495,217 QueueSend to QueueTest successful, 5 items in queue
+N02038  495,219 TaskDelay for 50 ticks
+N02039  495,221 TaskTsk1 ran for 0,0053 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N02041  495,222 TaskDelay for 70 ticks
+N02042  495,225 TaskTsk2 ran for 0,0034 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02044  496,178 Task increment tick - xTickCount: 495
+N02045  496,180 TaskIDLE ran for 0,9553 ms.
+           >>>> TaskSign switched in. <<<<
+N02048  496,184 TaskDelay for 2 ticks
+N02049  496,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02050  497,178 Task increment tick - xTickCount: 496
+N02051  498,178 Task increment tick - xTickCount: 497
+N02052  498,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N02055  498,184 TaskDelay for 2 ticks
+N02056  498,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02057  499,178 Task increment tick - xTickCount: 498
+N02058  500,178 Task increment tick - xTickCount: 499
+N02059  500,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02062  500,184 TaskDelay for 2 ticks
+N02063  500,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02064  501,178 Task increment tick - xTickCount: 500
+N02065  502,178 Task increment tick - xTickCount: 501
+N02066  502,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N02069  502,184 TaskDelay for 2 ticks
+N02070  502,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02071  503,178 Task increment tick - xTickCount: 502
+N02072  504,178 Task increment tick - xTickCount: 503
+N02073  504,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02076  504,184 TaskDelay for 2 ticks
+N02077  504,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02078  505,178 Task increment tick - xTickCount: 504
+N02079  506,178 Task increment tick - xTickCount: 505
+N02080  506,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02083  506,184 TaskDelay for 2 ticks
+N02084  506,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02085  507,178 Task increment tick - xTickCount: 506
+N02086  508,178 Task increment tick - xTickCount: 507
+N02087  508,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02090  508,184 TaskDelay for 2 ticks
+N02091  508,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02092  509,178 Task increment tick - xTickCount: 508
+N02093  510,178 Task increment tick - xTickCount: 509
+N02094  510,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02097  510,184 TaskDelay for 2 ticks
+N02098  510,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02099  511,178 Task increment tick - xTickCount: 510
+N02101  512,178 Task increment tick - xTickCount: 511
+N02102  512,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N02105  512,185 TaskDelay for 2 ticks
+N02106  512,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02107  513,178 Task increment tick - xTickCount: 512
+N02108  514,178 Task increment tick - xTickCount: 513
+N02109  514,180 TaskIDLE ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N02112  514,184 TaskDelay for 2 ticks
+N02113  514,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02114  515,178 Task increment tick - xTickCount: 514
+N02115  516,178 Task increment tick - xTickCount: 515
+N02116  516,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02119  516,184 TaskDelay for 2 ticks
+N02120  516,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02121  517,178 Task increment tick - xTickCount: 516
+N02122  518,178 Task increment tick - xTickCount: 517
+N02123  518,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02126  518,184 TaskDelay for 2 ticks
+N02127  518,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02128  519,178 Task increment tick - xTickCount: 518
+N02129  520,178 Task increment tick - xTickCount: 519
+N02130  520,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02133  520,184 TaskDelay for 2 ticks
+N02134  520,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02135  521,178 Task increment tick - xTickCount: 520
+N02136  522,178 Task increment tick - xTickCount: 521
+N02137  522,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02140  522,184 TaskDelay for 2 ticks
+N02141  522,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02142  523,178 Task increment tick - xTickCount: 522
+N02143  524,178 Task increment tick - xTickCount: 523
+N02144  524,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N02147  524,184 TaskDelay for 2 ticks
+N02148  524,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02149  525,178 Task increment tick - xTickCount: 524
+N02150  525,180 TaskIDLE ran for 0,9925 ms.
+           >>>> TaskMain switched in. <<<<
+N02151  526,178 Task increment tick - xTickCount: 525
+N02152  526,179 TaskMain ran for 0,9998 ms.
+           >>>> TaskSign switched in. <<<<
+N02155  526,184 TaskDelay for 2 ticks
+N02156  526,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskMain switched in. <<<<
+N02157  527,178 Task increment tick - xTickCount: 526
+N02159  528,178 Task increment tick - xTickCount: 527
+N02160  528,180 TaskMain ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N02163  528,185 TaskDelay for 2 ticks
+N02164  528,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskMain switched in. <<<<
+****** [Main: Resuming Tsk1] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N02167  528,211 TaskDelay for 30 ticks
+N02168  528,213 TaskMain ran for 0,0261 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02169  529,178 Task increment tick - xTickCount: 528
+N02170  530,178 Task increment tick - xTickCount: 529
+N02171  530,180 TaskIDLE ran for 1,9661 ms.
+           >>>> TaskSign switched in. <<<<
+N02174  530,184 TaskDelay for 2 ticks
+N02175  530,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02176  531,178 Task increment tick - xTickCount: 530
+N02177  532,178 Task increment tick - xTickCount: 531
+N02178  532,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02181  532,184 TaskDelay for 2 ticks
+N02182  532,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02183  533,178 Task increment tick - xTickCount: 532
+N02184  534,178 Task increment tick - xTickCount: 533
+N02185  534,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02188  534,184 TaskDelay for 2 ticks
+N02189  534,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02190  535,178 Task increment tick - xTickCount: 534
+N02191  536,178 Task increment tick - xTickCount: 535
+N02192  536,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02195  536,184 TaskDelay for 2 ticks
+N02196  536,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02197  537,178 Task increment tick - xTickCount: 536
+N02198  538,178 Task increment tick - xTickCount: 537
+N02199  538,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02202  538,184 TaskDelay for 2 ticks
+N02203  538,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02204  539,178 Task increment tick - xTickCount: 538
+N02205  540,178 Task increment tick - xTickCount: 539
+N02206  540,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02209  540,184 TaskDelay for 2 ticks
+N02210  540,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02211  541,178 Task increment tick - xTickCount: 540
+N02212  542,178 Task increment tick - xTickCount: 541
+N02213  542,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02216  542,184 TaskDelay for 2 ticks
+N02217  542,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02218  543,178 Task increment tick - xTickCount: 542
+N02220  544,178 Task increment tick - xTickCount: 543
+N02221  544,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N02224  544,185 TaskDelay for 2 ticks
+N02225  544,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02226  545,178 Task increment tick - xTickCount: 544
+N02227  545,180 TaskIDLE ran for 0,9922 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N02228  545,183 QueueSend - Task is about to block because it cannot write to a QueueTest: copy position = queueSEND_TO_BACK
+N02229  545,187 TaskTsk1 ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02230  546,178 Task increment tick - xTickCount: 545
+N02231  546,180 TaskIDLE ran for 0,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02234  546,184 TaskDelay for 2 ticks
+N02235  546,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02236  547,178 Task increment tick - xTickCount: 546
+N02237  548,178 Task increment tick - xTickCount: 547
+N02238  548,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N02241  548,184 TaskDelay for 2 ticks
+N02242  548,187 TaskSign ran for 0,0077 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02243  549,178 Task increment tick - xTickCount: 548
+N02244  550,178 Task increment tick - xTickCount: 549
+N02245  550,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N02248  550,184 TaskDelay for 2 ticks
+N02249  550,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02250  551,178 Task increment tick - xTickCount: 550
+N02251  552,178 Task increment tick - xTickCount: 551
+N02252  552,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02255  552,184 TaskDelay for 2 ticks
+N02256  552,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02257  553,178 Task increment tick - xTickCount: 552
+N02258  554,178 Task increment tick - xTickCount: 553
+N02259  554,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02262  554,184 TaskDelay for 2 ticks
+N02263  554,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02264  555,178 Task increment tick - xTickCount: 554
+N02265  556,178 Task increment tick - xTickCount: 555
+N02266  556,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02269  556,184 TaskDelay for 2 ticks
+N02270  556,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02271  557,178 Task increment tick - xTickCount: 556
+N02272  558,178 Task increment tick - xTickCount: 557
+N02273  558,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N02276  558,185 TaskDelay for 2 ticks
+N02277  558,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskMain switched in. <<<<
+N02278  559,178 Task increment tick - xTickCount: 558
+N02280  560,178 Task increment tick - xTickCount: 559
+N02281  560,180 TaskMain ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N02284  560,184 TaskDelay for 2 ticks
+N02285  560,187 TaskSign ran for 0,0072 ms.
+           >>>> TaskMain switched in. <<<<
+N02286  561,178 Task increment tick - xTickCount: 560
+****** [Main: Resuming Tsk1] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N02289  561,209 TaskDelay for 30 ticks
+N02290  561,212 TaskMain ran for 1,0248 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02291  562,178 Task increment tick - xTickCount: 561
+N02292  562,180 TaskIDLE ran for 0,9678 ms.
+           >>>> TaskSign switched in. <<<<
+N02295  562,184 TaskDelay for 2 ticks
+N02296  562,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02297  563,178 Task increment tick - xTickCount: 562
+N02298  564,178 Task increment tick - xTickCount: 563
+N02299  564,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N02302  564,184 TaskDelay for 2 ticks
+N02303  564,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02304  565,178 Task increment tick - xTickCount: 564
+N02305  565,180 TaskIDLE ran for 0,9925 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N02306  565,183 QueueReceive - Task is about to block because it cannot read from a QueueSem1
+N02307  565,187 TaskTsk2 ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02308  566,178 Task increment tick - xTickCount: 565
+N02309  566,180 TaskIDLE ran for 0,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02312  566,184 TaskDelay for 2 ticks
+N02313  566,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02314  567,178 Task increment tick - xTickCount: 566
+N02315  568,178 Task increment tick - xTickCount: 567
+N02316  568,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02319  568,184 TaskDelay for 2 ticks
+N02320  568,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02321  569,178 Task increment tick - xTickCount: 568
+N02322  570,178 Task increment tick - xTickCount: 569
+N02323  570,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N02326  570,184 TaskDelay for 2 ticks
+N02327  570,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02328  571,178 Task increment tick - xTickCount: 570
+N02329  572,178 Task increment tick - xTickCount: 571
+N02330  572,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N02333  572,184 TaskDelay for 2 ticks
+N02334  572,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02335  573,178 Task increment tick - xTickCount: 572
+N02336  574,178 Task increment tick - xTickCount: 573
+N02337  574,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02340  574,184 TaskDelay for 2 ticks
+N02341  574,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02342  575,178 Task increment tick - xTickCount: 574
+N02344  576,178 Task increment tick - xTickCount: 575
+N02345  576,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N02348  576,185 TaskDelay for 2 ticks
+N02349  576,188 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02350  577,178 Task increment tick - xTickCount: 576
+N02351  578,178 Task increment tick - xTickCount: 577
+N02352  578,180 TaskIDLE ran for 1,9921 ms.
+           >>>> TaskSign switched in. <<<<
+N02355  578,184 TaskDelay for 2 ticks
+N02356  578,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02357  579,178 Task increment tick - xTickCount: 578
+N02358  580,178 Task increment tick - xTickCount: 579
+N02359  580,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02362  580,184 TaskDelay for 2 ticks
+N02363  580,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02364  581,178 Task increment tick - xTickCount: 580
+N02365  582,178 Task increment tick - xTickCount: 581
+N02366  582,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02369  582,184 TaskDelay for 2 ticks
+N02370  582,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02371  583,178 Task increment tick - xTickCount: 582
+N02372  584,178 Task increment tick - xTickCount: 583
+N02373  584,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02376  584,184 TaskDelay for 2 ticks
+N02377  584,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02378  585,178 Task increment tick - xTickCount: 584
+N02379  586,178 Task increment tick - xTickCount: 585
+N02380  586,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02383  586,184 TaskDelay for 2 ticks
+N02384  586,187 TaskSign ran for 0,0077 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02385  587,178 Task increment tick - xTickCount: 586
+N02386  588,178 Task increment tick - xTickCount: 587
+N02387  588,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N02390  588,184 TaskDelay for 2 ticks
+N02391  588,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02392  589,178 Task increment tick - xTickCount: 588
+N02393  590,178 Task increment tick - xTickCount: 589
+N02394  590,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02397  590,184 TaskDelay for 2 ticks
+N02398  590,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02399  591,178 Task increment tick - xTickCount: 590
+N02400  591,180 TaskIDLE ran for 0,9924 ms.
+           >>>> TaskMain switched in. <<<<
+N02402  592,178 Task increment tick - xTickCount: 591
+N02403  592,180 TaskMain ran for 1,0002 ms.
+           >>>> TaskSign switched in. <<<<
+N02406  592,185 TaskDelay for 2 ticks
+N02407  592,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskMain switched in. <<<<
+N02408  593,178 Task increment tick - xTickCount: 592
+N02409  594,178 Task increment tick - xTickCount: 593
+N02410  594,180 TaskMain ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N02413  594,184 TaskDelay for 2 ticks
+N02414  594,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskMain switched in. <<<<
+****** [Main: Resuming Tsk1] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N02417  594,211 TaskDelay for 30 ticks
+N02418  594,214 TaskMain ran for 0,0269 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02419  595,178 Task increment tick - xTickCount: 594
+N02420  595,180 TaskIDLE ran for 0,9658 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N02421  595,184 QueueReceive from QueueSem1 failed, ticks to wait 0
+N02422  595,185 TaskDelay for 7 ticks
+N02423  595,188 TaskTsk2 ran for 0,0079 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02424  596,178 Task increment tick - xTickCount: 595
+N02425  596,180 TaskIDLE ran for 0,9920 ms.
+           >>>> TaskSign switched in. <<<<
+N02428  596,184 TaskDelay for 2 ticks
+N02429  596,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02430  597,178 Task increment tick - xTickCount: 596
+N02431  598,178 Task increment tick - xTickCount: 597
+N02432  598,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02435  598,184 TaskDelay for 2 ticks
+N02436  598,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02437  599,178 Task increment tick - xTickCount: 598
+N02438  600,178 Task increment tick - xTickCount: 599
+N02439  600,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02442  600,184 TaskDelay for 2 ticks
+N02443  600,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02444  601,178 Task increment tick - xTickCount: 600
+N02445  602,178 Task increment tick - xTickCount: 601
+N02446  602,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N02449  602,185 TaskDelay for 2 ticks
+N02450  602,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N02451  603,178 Task increment tick - xTickCount: 602
+N02452  604,178 Task increment tick - xTickCount: 603
+N02453  604,180 TaskTsk2 ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N02456  604,184 TaskDelay for 2 ticks
+N02457  604,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N02458  605,178 Task increment tick - xTickCount: 604
+N02459  606,178 Task increment tick - xTickCount: 605
+N02460  606,180 TaskTsk2 ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02463  606,184 TaskDelay for 2 ticks
+N02464  606,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N02465  607,178 Task increment tick - xTickCount: 606
+N02467  608,178 Task increment tick - xTickCount: 607
+N02468  608,180 TaskTsk2 ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N02471  608,184 TaskDelay for 2 ticks
+N02472  608,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N02473  609,178 Task increment tick - xTickCount: 608
+N02474  610,178 Task increment tick - xTickCount: 609
+N02475  610,180 TaskTsk2 ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N02478  610,184 TaskDelay for 2 ticks
+N02479  610,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N02480  611,178 Task increment tick - xTickCount: 610
+N02481  612,178 Task increment tick - xTickCount: 611
+N02482  612,180 TaskTsk2 ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N02485  612,184 TaskDelay for 2 ticks
+N02486  612,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N02487  613,178 Task increment tick - xTickCount: 612
+N02488  614,178 Task increment tick - xTickCount: 613
+N02489  614,180 TaskTsk2 ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02492  614,184 TaskDelay for 2 ticks
+N02493  614,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N02494  615,178 Task increment tick - xTickCount: 614
+N02495  616,178 Task increment tick - xTickCount: 615
+N02496  616,180 TaskTsk2 ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02499  616,184 TaskDelay for 2 ticks
+N02500  616,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N02501  617,178 Task increment tick - xTickCount: 616
+N02502  617,268 TaskNotifyTake block: TaskTsk2, IndexToWait 0, ClearCountOnExit = TRUE, TicksToWait 100
+N02503  617,271 TaskTsk2 ran for 1,0840 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02504  618,178 Task increment tick - xTickCount: 617
+N02505  618,180 TaskIDLE ran for 0,9086 ms.
+           >>>> TaskSign switched in. <<<<
+N02508  618,184 TaskDelay for 2 ticks
+N02509  618,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02510  619,178 Task increment tick - xTickCount: 618
+N02511  620,178 Task increment tick - xTickCount: 619
+N02512  620,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02515  620,184 TaskDelay for 2 ticks
+N02516  620,187 TaskSign ran for 0,0077 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02517  621,178 Task increment tick - xTickCount: 620
+N02518  622,178 Task increment tick - xTickCount: 621
+N02519  622,180 TaskIDLE ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N02522  622,184 TaskDelay for 2 ticks
+N02523  622,187 TaskSign ran for 0,0077 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02524  623,178 Task increment tick - xTickCount: 622
+N02526  624,178 Task increment tick - xTickCount: 623
+N02527  624,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N02530  624,185 TaskDelay for 2 ticks
+N02531  624,188 TaskSign ran for 0,0074 ms.
+           >>>> TaskMain switched in. <<<<
+N02532  625,178 Task increment tick - xTickCount: 624
+N02533  626,178 Task increment tick - xTickCount: 625
+N02534  626,180 TaskMain ran for 1,9920 ms.
+           >>>> TaskSign switched in. <<<<
+N02537  626,184 TaskDelay for 2 ticks
+N02538  626,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskMain switched in. <<<<
+N02539  627,178 Task increment tick - xTickCount: 626
+****** [Main: Resuming Tsk1] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N02542  627,209 TaskDelay for 30 ticks
+N02543  627,212 TaskMain ran for 1,0250 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02544  628,178 Task increment tick - xTickCount: 627
+N02545  628,180 TaskIDLE ran for 0,9676 ms.
+           >>>> TaskSign switched in. <<<<
+N02548  628,184 TaskDelay for 2 ticks
+N02549  628,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02550  629,178 Task increment tick - xTickCount: 628
+N02551  630,178 Task increment tick - xTickCount: 629
+N02552  630,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02555  630,184 TaskDelay for 2 ticks
+N02556  630,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02557  631,178 Task increment tick - xTickCount: 630
+N02558  632,178 Task increment tick - xTickCount: 631
+N02559  632,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02562  632,184 TaskDelay for 2 ticks
+N02563  632,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02564  633,178 Task increment tick - xTickCount: 632
+N02565  634,178 Task increment tick - xTickCount: 633
+N02566  634,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02569  634,184 TaskDelay for 2 ticks
+N02570  634,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02571  635,178 Task increment tick - xTickCount: 634
+N02572  636,178 Task increment tick - xTickCount: 635
+N02573  636,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N02576  636,184 TaskDelay for 2 ticks
+N02577  636,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02578  637,178 Task increment tick - xTickCount: 636
+N02579  638,178 Task increment tick - xTickCount: 637
+N02580  638,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02583  638,184 TaskDelay for 2 ticks
+N02584  638,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02585  639,178 Task increment tick - xTickCount: 638
+N02587  640,178 Task increment tick - xTickCount: 639
+N02588  640,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N02591  640,185 TaskDelay for 2 ticks
+N02592  640,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02593  641,178 Task increment tick - xTickCount: 640
+N02594  642,178 Task increment tick - xTickCount: 641
+N02595  642,180 TaskIDLE ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N02598  642,184 TaskDelay for 2 ticks
+N02599  642,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02600  643,178 Task increment tick - xTickCount: 642
+N02601  644,178 Task increment tick - xTickCount: 643
+N02602  644,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02605  644,184 TaskDelay for 2 ticks
+N02606  644,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02607  645,178 Task increment tick - xTickCount: 644
+N02608  645,180 TaskIDLE ran for 0,9926 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N02609  645,184 QueueSend to QueueTest failed: TicksToWait 0, CopyPosition queueSEND_TO_BACK
+****** [Tsk1: Error sending to queue] ******
+N02612  645,186 TaskDelay for 50 ticks
+N02613  645,189 TaskTsk1 ran for 0,0090 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02614  646,178 Task increment tick - xTickCount: 645
+N02615  646,180 TaskIDLE ran for 0,9910 ms.
+           >>>> TaskSign switched in. <<<<
+N02618  646,184 TaskDelay for 2 ticks
+N02619  646,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02620  647,178 Task increment tick - xTickCount: 646
+N02621  648,178 Task increment tick - xTickCount: 647
+N02622  648,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02625  648,184 TaskDelay for 2 ticks
+N02626  648,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02627  649,178 Task increment tick - xTickCount: 648
+N02628  650,178 Task increment tick - xTickCount: 649
+N02629  650,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02632  650,184 TaskDelay for 2 ticks
+N02633  650,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02634  651,178 Task increment tick - xTickCount: 650
+N02635  652,178 Task increment tick - xTickCount: 651
+N02636  652,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02639  652,184 TaskDelay for 2 ticks
+N02640  652,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02641  653,178 Task increment tick - xTickCount: 652
+N02642  654,178 Task increment tick - xTickCount: 653
+N02643  654,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02646  654,184 TaskDelay for 2 ticks
+N02647  654,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02648  655,178 Task increment tick - xTickCount: 654
+N02650  656,178 Task increment tick - xTickCount: 655
+N02651  656,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N02654  656,185 TaskDelay for 2 ticks
+N02655  656,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02656  657,178 Task increment tick - xTickCount: 656
+N02657  657,180 TaskIDLE ran for 0,9922 ms.
+           >>>> TaskMain switched in. <<<<
+N02658  658,178 Task increment tick - xTickCount: 657
+N02659  658,179 TaskMain ran for 0,9998 ms.
+           >>>> TaskSign switched in. <<<<
+N02662  658,184 TaskDelay for 2 ticks
+N02663  658,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskMain switched in. <<<<
+N02664  659,178 Task increment tick - xTickCount: 658
+N02665  660,178 Task increment tick - xTickCount: 659
+N02666  660,180 TaskMain ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N02669  660,184 TaskDelay for 2 ticks
+N02670  660,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskMain switched in. <<<<
+****** [Main: Resuming Tsk1] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N02673  660,211 TaskDelay for 30 ticks
+N02674  660,213 TaskMain ran for 0,0261 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02675  661,178 Task increment tick - xTickCount: 660
+N02676  662,178 Task increment tick - xTickCount: 661
+N02677  662,180 TaskIDLE ran for 1,9664 ms.
+           >>>> TaskSign switched in. <<<<
+N02680  662,184 TaskDelay for 2 ticks
+N02681  662,187 TaskSign ran for 0,0077 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02682  663,178 Task increment tick - xTickCount: 662
+N02683  664,178 Task increment tick - xTickCount: 663
+N02684  664,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02687  664,184 TaskDelay for 2 ticks
+N02688  664,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02689  665,178 Task increment tick - xTickCount: 664
+N02690  666,178 Task increment tick - xTickCount: 665
+N02691  666,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02694  666,184 TaskDelay for 2 ticks
+N02695  666,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02696  667,178 Task increment tick - xTickCount: 666
+N02697  668,178 Task increment tick - xTickCount: 667
+N02698  668,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02701  668,184 TaskDelay for 2 ticks
+N02702  668,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02703  669,178 Task increment tick - xTickCount: 668
+N02704  670,178 Task increment tick - xTickCount: 669
+N02705  670,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02708  670,184 TaskDelay for 2 ticks
+N02709  670,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02710  671,178 Task increment tick - xTickCount: 670
+N02712  672,178 Task increment tick - xTickCount: 671
+N02713  672,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N02716  672,184 TaskDelay for 2 ticks
+N02717  672,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02718  673,178 Task increment tick - xTickCount: 672
+N02719  674,178 Task increment tick - xTickCount: 673
+N02720  674,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02723  674,184 TaskDelay for 2 ticks
+N02724  674,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02725  675,178 Task increment tick - xTickCount: 674
+N02726  676,178 Task increment tick - xTickCount: 675
+N02727  676,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N02730  676,184 TaskDelay for 2 ticks
+N02731  676,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02732  677,178 Task increment tick - xTickCount: 676
+N02733  678,178 Task increment tick - xTickCount: 677
+N02734  678,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N02737  678,184 TaskDelay for 2 ticks
+N02738  678,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02739  679,178 Task increment tick - xTickCount: 678
+N02740  680,178 Task increment tick - xTickCount: 679
+N02741  680,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N02744  680,184 TaskDelay for 2 ticks
+N02745  680,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02746  681,178 Task increment tick - xTickCount: 680
+N02747  682,178 Task increment tick - xTickCount: 681
+N02748  682,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02751  682,184 TaskDelay for 2 ticks
+N02752  682,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02753  683,178 Task increment tick - xTickCount: 682
+N02754  684,178 Task increment tick - xTickCount: 683
+N02755  684,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N02758  684,184 TaskDelay for 2 ticks
+N02759  684,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02760  685,178 Task increment tick - xTickCount: 684
+N02761  686,178 Task increment tick - xTickCount: 685
+N02762  686,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N02765  686,184 TaskDelay for 2 ticks
+N02766  686,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02767  687,178 Task increment tick - xTickCount: 686
+N02769  688,178 Task increment tick - xTickCount: 687
+N02770  688,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N02773  688,184 TaskDelay for 2 ticks
+N02774  688,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02775  689,178 Task increment tick - xTickCount: 688
+N02776  690,178 Task increment tick - xTickCount: 689
+N02777  690,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N02780  690,185 TaskDelay for 2 ticks
+N02781  690,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskMain switched in. <<<<
+N02782  691,178 Task increment tick - xTickCount: 690
+N02783  692,178 Task increment tick - xTickCount: 691
+N02784  692,180 TaskMain ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N02787  692,184 TaskDelay for 2 ticks
+N02788  692,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskMain switched in. <<<<
+N02789  693,178 Task increment tick - xTickCount: 692
+****** [Main: Resuming Tsk1] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N02792  693,209 TaskDelay for 30 ticks
+N02793  693,212 TaskMain ran for 1,0246 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02794  694,178 Task increment tick - xTickCount: 693
+N02795  694,180 TaskIDLE ran for 0,9680 ms.
+           >>>> TaskSign switched in. <<<<
+N02798  694,184 TaskDelay for 2 ticks
+N02799  694,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02800  695,178 Task increment tick - xTickCount: 694
+N02801  695,180 TaskIDLE ran for 0,9923 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N02802  695,183 QueueSend - Task is about to block because it cannot write to a QueueTest: copy position = queueSEND_TO_BACK
+N02803  695,187 TaskTsk1 ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02804  696,178 Task increment tick - xTickCount: 695
+N02805  696,180 TaskIDLE ran for 0,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02808  696,184 TaskDelay for 2 ticks
+N02809  696,187 TaskSign ran for 0,0077 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02810  697,178 Task increment tick - xTickCount: 696
+N02811  698,178 Task increment tick - xTickCount: 697
+N02812  698,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N02815  698,184 TaskDelay for 2 ticks
+N02816  698,187 TaskSign ran for 0,0077 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02817  699,178 Task increment tick - xTickCount: 698
+N02818  700,178 Task increment tick - xTickCount: 699
+N02819  700,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N02822  700,184 TaskDelay for 2 ticks
+N02823  700,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02824  701,178 Task increment tick - xTickCount: 700
+N02825  702,178 Task increment tick - xTickCount: 701
+N02826  702,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N02829  702,184 TaskDelay for 2 ticks
+N02830  702,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02831  703,178 Task increment tick - xTickCount: 702
+N02833  704,178 Task increment tick - xTickCount: 703
+N02834  704,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N02837  704,185 TaskDelay for 2 ticks
+N02838  704,188 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02839  705,178 Task increment tick - xTickCount: 704
+N02840  706,178 Task increment tick - xTickCount: 705
+N02841  706,180 TaskIDLE ran for 1,9921 ms.
+           >>>> TaskSign switched in. <<<<
+N02844  706,184 TaskDelay for 2 ticks
+N02845  706,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02846  707,178 Task increment tick - xTickCount: 706
+N02847  708,178 Task increment tick - xTickCount: 707
+N02848  708,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N02851  708,184 TaskDelay for 2 ticks
+N02852  708,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02853  709,178 Task increment tick - xTickCount: 708
+N02854  710,178 Task increment tick - xTickCount: 709
+N02855  710,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02858  710,184 TaskDelay for 2 ticks
+N02859  710,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02860  711,178 Task increment tick - xTickCount: 710
+N02861  712,178 Task increment tick - xTickCount: 711
+N02862  712,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02865  712,184 TaskDelay for 2 ticks
+N02866  712,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02867  713,178 Task increment tick - xTickCount: 712
+N02868  714,178 Task increment tick - xTickCount: 713
+N02869  714,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N02872  714,184 TaskDelay for 2 ticks
+N02873  714,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02874  715,178 Task increment tick - xTickCount: 714
+N02875  716,178 Task increment tick - xTickCount: 715
+N02876  716,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02879  716,184 TaskDelay for 2 ticks
+N02880  716,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02881  717,178 Task increment tick - xTickCount: 716
+N02882  717,180 TaskIDLE ran for 0,9924 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N02883  717,181 TaskNotifyTake: TaskTsk2, IndexToWait 0, ClearCountOnExit = TRUE, TicksToWait 100
+N02884  717,183 QueueReceive from QueueTest successful, ticks to wait 600, 5 items in queue
+N02885  717,184 TaskTsk2 ran for 0,0047 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N02886  717,186 QueueSend to QueueTest successful, 5 items in queue
+N02889  717,187 TaskDelay for 50 ticks
+N02890  717,190 TaskTsk1 ran for 0,0053 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N02892  717,190 TaskDelay for 70 ticks
+N02893  717,193 TaskTsk2 ran for 0,0034 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02894  718,178 Task increment tick - xTickCount: 717
+N02895  718,180 TaskIDLE ran for 0,9866 ms.
+           >>>> TaskSign switched in. <<<<
+N02898  718,184 TaskDelay for 2 ticks
+N02899  718,187 TaskSign ran for 0,0077 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02900  719,178 Task increment tick - xTickCount: 718
+N02902  720,178 Task increment tick - xTickCount: 719
+N02903  720,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N02906  720,185 TaskDelay for 2 ticks
+N02907  720,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02908  721,178 Task increment tick - xTickCount: 720
+N02909  722,178 Task increment tick - xTickCount: 721
+N02910  722,180 TaskIDLE ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N02913  722,184 TaskDelay for 2 ticks
+N02914  722,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02915  723,178 Task increment tick - xTickCount: 722
+N02916  723,180 TaskIDLE ran for 0,9926 ms.
+           >>>> TaskMain switched in. <<<<
+N02917  724,178 Task increment tick - xTickCount: 723
+N02918  724,179 TaskMain ran for 0,9998 ms.
+           >>>> TaskSign switched in. <<<<
+N02921  724,184 TaskDelay for 2 ticks
+N02922  724,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskMain switched in. <<<<
+N02923  725,178 Task increment tick - xTickCount: 724
+N02924  726,178 Task increment tick - xTickCount: 725
+N02925  726,180 TaskMain ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N02928  726,184 TaskDelay for 2 ticks
+N02929  726,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskMain switched in. <<<<
+****** [Main: Resuming Tsk1] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N02932  726,210 TaskDelay for 30 ticks
+N02933  726,213 TaskMain ran for 0,0259 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02934  727,178 Task increment tick - xTickCount: 726
+N02935  728,178 Task increment tick - xTickCount: 727
+N02936  728,180 TaskIDLE ran for 1,9666 ms.
+           >>>> TaskSign switched in. <<<<
+N02939  728,184 TaskDelay for 2 ticks
+N02940  728,187 TaskSign ran for 0,0077 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02941  729,178 Task increment tick - xTickCount: 728
+N02942  730,178 Task increment tick - xTickCount: 729
+N02943  730,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N02946  730,184 TaskDelay for 2 ticks
+N02947  730,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02948  731,178 Task increment tick - xTickCount: 730
+N02949  732,178 Task increment tick - xTickCount: 731
+N02950  732,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02953  732,184 TaskDelay for 2 ticks
+N02954  732,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02955  733,178 Task increment tick - xTickCount: 732
+N02956  734,178 Task increment tick - xTickCount: 733
+N02957  734,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02960  734,184 TaskDelay for 2 ticks
+N02961  734,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02962  735,178 Task increment tick - xTickCount: 734
+N02964  736,178 Task increment tick - xTickCount: 735
+N02965  736,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N02968  736,185 TaskDelay for 2 ticks
+N02969  736,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02970  737,178 Task increment tick - xTickCount: 736
+N02971  738,178 Task increment tick - xTickCount: 737
+N02972  738,180 TaskIDLE ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N02975  738,184 TaskDelay for 2 ticks
+N02976  738,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02977  739,178 Task increment tick - xTickCount: 738
+N02978  740,178 Task increment tick - xTickCount: 739
+N02979  740,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02982  740,184 TaskDelay for 2 ticks
+N02983  740,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02984  741,178 Task increment tick - xTickCount: 740
+N02985  742,178 Task increment tick - xTickCount: 741
+N02986  742,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02989  742,184 TaskDelay for 2 ticks
+N02990  742,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02991  743,178 Task increment tick - xTickCount: 742
+N02992  744,178 Task increment tick - xTickCount: 743
+N02993  744,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N02996  744,184 TaskDelay for 2 ticks
+N02997  744,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N02998  745,178 Task increment tick - xTickCount: 744
+N02999  746,178 Task increment tick - xTickCount: 745
+N03000  746,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03003  746,184 TaskDelay for 2 ticks
+N03004  746,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03005  747,178 Task increment tick - xTickCount: 746
+N03006  748,178 Task increment tick - xTickCount: 747
+N03007  748,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N03010  748,184 TaskDelay for 2 ticks
+N03011  748,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03012  749,178 Task increment tick - xTickCount: 748
+N03013  750,178 Task increment tick - xTickCount: 749
+N03014  750,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N03017  750,184 TaskDelay for 2 ticks
+N03018  750,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03019  751,178 Task increment tick - xTickCount: 750
+N03021  752,178 Task increment tick - xTickCount: 751
+N03022  752,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N03025  752,185 TaskDelay for 2 ticks
+N03026  752,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03027  753,178 Task increment tick - xTickCount: 752
+N03028  754,178 Task increment tick - xTickCount: 753
+N03029  754,180 TaskIDLE ran for 1,9921 ms.
+           >>>> TaskSign switched in. <<<<
+N03032  754,184 TaskDelay for 2 ticks
+N03033  754,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03034  755,178 Task increment tick - xTickCount: 754
+N03035  756,178 Task increment tick - xTickCount: 755
+N03036  756,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N03039  756,185 TaskDelay for 2 ticks
+N03040  756,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskMain switched in. <<<<
+N03041  757,178 Task increment tick - xTickCount: 756
+N03042  758,178 Task increment tick - xTickCount: 757
+N03043  758,180 TaskMain ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N03046  758,184 TaskDelay for 2 ticks
+N03047  758,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskMain switched in. <<<<
+N03048  759,178 Task increment tick - xTickCount: 758
+****** [Main: Resuming Tsk1] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N03051  759,209 TaskDelay for 30 ticks
+N03052  759,212 TaskMain ran for 1,0247 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03053  760,178 Task increment tick - xTickCount: 759
+N03054  760,180 TaskIDLE ran for 0,9680 ms.
+           >>>> TaskSign switched in. <<<<
+N03057  760,184 TaskDelay for 2 ticks
+N03058  760,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03059  761,178 Task increment tick - xTickCount: 760
+N03060  762,178 Task increment tick - xTickCount: 761
+N03061  762,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N03064  762,184 TaskDelay for 2 ticks
+N03065  762,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03066  763,178 Task increment tick - xTickCount: 762
+N03067  764,178 Task increment tick - xTickCount: 763
+N03068  764,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03071  764,184 TaskDelay for 2 ticks
+N03072  764,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03073  765,178 Task increment tick - xTickCount: 764
+N03074  766,178 Task increment tick - xTickCount: 765
+N03075  766,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03078  766,184 TaskDelay for 2 ticks
+N03079  766,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03080  767,178 Task increment tick - xTickCount: 766
+N03081  767,180 TaskIDLE ran for 0,9925 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N03082  767,183 QueueSend - Task is about to block because it cannot write to a QueueTest: copy position = queueSEND_TO_BACK
+N03083  767,187 TaskTsk1 ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03085  768,178 Task increment tick - xTickCount: 767
+N03086  768,180 TaskIDLE ran for 0,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N03089  768,184 TaskDelay for 2 ticks
+N03090  768,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03091  769,178 Task increment tick - xTickCount: 768
+N03092  770,178 Task increment tick - xTickCount: 769
+N03093  770,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N03096  770,184 TaskDelay for 2 ticks
+N03097  770,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03098  771,178 Task increment tick - xTickCount: 770
+N03099  772,178 Task increment tick - xTickCount: 771
+N03100  772,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03103  772,184 TaskDelay for 2 ticks
+N03104  772,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03105  773,178 Task increment tick - xTickCount: 772
+N03106  774,178 Task increment tick - xTickCount: 773
+N03107  774,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03110  774,184 TaskDelay for 2 ticks
+N03111  774,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03112  775,178 Task increment tick - xTickCount: 774
+N03113  776,178 Task increment tick - xTickCount: 775
+N03114  776,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03117  776,184 TaskDelay for 2 ticks
+N03118  776,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03119  777,178 Task increment tick - xTickCount: 776
+N03120  778,178 Task increment tick - xTickCount: 777
+N03121  778,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N03124  778,184 TaskDelay for 2 ticks
+N03125  778,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03126  779,178 Task increment tick - xTickCount: 778
+N03127  780,178 Task increment tick - xTickCount: 779
+N03128  780,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N03131  780,184 TaskDelay for 2 ticks
+N03132  780,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03133  781,178 Task increment tick - xTickCount: 780
+N03134  782,178 Task increment tick - xTickCount: 781
+N03135  782,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03138  782,184 TaskDelay for 2 ticks
+N03139  782,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03140  783,178 Task increment tick - xTickCount: 782
+N03142  784,178 Task increment tick - xTickCount: 783
+N03143  784,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N03146  784,185 TaskDelay for 2 ticks
+N03147  784,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03148  785,178 Task increment tick - xTickCount: 784
+N03149  786,178 Task increment tick - xTickCount: 785
+N03150  786,180 TaskIDLE ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N03153  786,184 TaskDelay for 2 ticks
+N03154  786,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03155  787,178 Task increment tick - xTickCount: 786
+N03156  787,180 TaskIDLE ran for 0,9927 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N03157  787,183 QueueReceive - Task is about to block because it cannot read from a QueueSem1
+N03158  787,187 TaskTsk2 ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03159  788,178 Task increment tick - xTickCount: 787
+N03160  788,180 TaskIDLE ran for 0,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03163  788,184 TaskDelay for 2 ticks
+N03164  788,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03165  789,178 Task increment tick - xTickCount: 788
+N03166  789,180 TaskIDLE ran for 0,9927 ms.
+           >>>> TaskMain switched in. <<<<
+N03167  790,178 Task increment tick - xTickCount: 789
+N03168  790,180 TaskMain ran for 0,9999 ms.
+           >>>> TaskSign switched in. <<<<
+N03171  790,184 TaskDelay for 2 ticks
+N03172  790,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskMain switched in. <<<<
+N03173  791,178 Task increment tick - xTickCount: 790
+N03174  792,178 Task increment tick - xTickCount: 791
+N03175  792,180 TaskMain ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N03178  792,184 TaskDelay for 2 ticks
+N03179  792,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskMain switched in. <<<<
+****** [Main: Resuming Tsk1] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N03182  792,210 TaskDelay for 30 ticks
+N03183  792,213 TaskMain ran for 0,0263 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03184  793,178 Task increment tick - xTickCount: 792
+N03185  794,178 Task increment tick - xTickCount: 793
+N03186  794,180 TaskIDLE ran for 1,9665 ms.
+           >>>> TaskSign switched in. <<<<
+N03189  794,184 TaskDelay for 2 ticks
+N03190  794,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03191  795,178 Task increment tick - xTickCount: 794
+N03192  796,178 Task increment tick - xTickCount: 795
+N03193  796,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03196  796,184 TaskDelay for 2 ticks
+N03197  796,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03198  797,178 Task increment tick - xTickCount: 796
+N03199  798,178 Task increment tick - xTickCount: 797
+N03200  798,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N03203  798,184 TaskDelay for 2 ticks
+N03204  798,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03205  799,178 Task increment tick - xTickCount: 798
+N03207  800,178 Task increment tick - xTickCount: 799
+N03208  800,180 TaskIDLE ran for 1,9929 ms.
+           >>>> TaskSign switched in. <<<<
+N03211  800,184 TaskDelay for 2 ticks
+N03212  800,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03213  801,178 Task increment tick - xTickCount: 800
+N03214  802,178 Task increment tick - xTickCount: 801
+N03215  802,180 TaskIDLE ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N03218  802,184 TaskDelay for 2 ticks
+N03219  802,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03220  803,178 Task increment tick - xTickCount: 802
+N03221  804,178 Task increment tick - xTickCount: 803
+N03222  804,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03225  804,184 TaskDelay for 2 ticks
+N03226  804,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03227  805,178 Task increment tick - xTickCount: 804
+N03228  806,178 Task increment tick - xTickCount: 805
+N03229  806,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03232  806,184 TaskDelay for 2 ticks
+N03233  806,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03234  807,178 Task increment tick - xTickCount: 806
+N03235  808,178 Task increment tick - xTickCount: 807
+N03236  808,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03239  808,184 TaskDelay for 2 ticks
+N03240  808,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03241  809,178 Task increment tick - xTickCount: 808
+N03242  810,178 Task increment tick - xTickCount: 809
+N03243  810,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03246  810,184 TaskDelay for 2 ticks
+N03247  810,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03248  811,178 Task increment tick - xTickCount: 810
+N03249  812,178 Task increment tick - xTickCount: 811
+N03250  812,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N03253  812,184 TaskDelay for 2 ticks
+N03254  812,187 TaskSign ran for 0,0077 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03255  813,178 Task increment tick - xTickCount: 812
+N03256  814,178 Task increment tick - xTickCount: 813
+N03257  814,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N03260  814,184 TaskDelay for 2 ticks
+N03261  814,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03262  815,178 Task increment tick - xTickCount: 814
+N03264  816,178 Task increment tick - xTickCount: 815
+N03265  816,180 TaskIDLE ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N03268  816,185 TaskDelay for 2 ticks
+N03269  816,188 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03270  817,178 Task increment tick - xTickCount: 816
+N03271  817,180 TaskIDLE ran for 0,9922 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N03272  817,184 QueueReceive from QueueSem1 failed, ticks to wait 0
+N03273  817,185 TaskDelay for 7 ticks
+N03274  817,188 TaskTsk2 ran for 0,0079 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03275  818,178 Task increment tick - xTickCount: 817
+N03276  818,180 TaskIDLE ran for 0,9920 ms.
+           >>>> TaskSign switched in. <<<<
+N03279  818,184 TaskDelay for 2 ticks
+N03280  818,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03281  819,178 Task increment tick - xTickCount: 818
+N03282  820,178 Task increment tick - xTickCount: 819
+N03283  820,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N03286  820,184 TaskDelay for 2 ticks
+N03287  820,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03288  821,178 Task increment tick - xTickCount: 820
+N03289  822,178 Task increment tick - xTickCount: 821
+N03290  822,180 TaskIDLE ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N03293  822,185 TaskDelay for 2 ticks
+N03294  822,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskMain switched in. <<<<
+N03295  823,178 Task increment tick - xTickCount: 822
+N03296  824,178 Task increment tick - xTickCount: 823
+N03297  824,180 TaskMain ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N03300  824,185 TaskDelay for 2 ticks
+N03301  824,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskMain switched in. <<<<
+N03302  825,178 Task increment tick - xTickCount: 824
+****** [Main: Resuming Tsk1] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N03305  825,209 TaskDelay for 30 ticks
+N03306  825,212 TaskMain ran for 1,0248 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N03307  826,178 Task increment tick - xTickCount: 825
+N03308  826,180 TaskTsk2 ran for 0,9676 ms.
+           >>>> TaskSign switched in. <<<<
+N03311  826,184 TaskDelay for 2 ticks
+N03312  826,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N03313  827,178 Task increment tick - xTickCount: 826
+N03314  828,178 Task increment tick - xTickCount: 827
+N03315  828,180 TaskTsk2 ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N03318  828,184 TaskDelay for 2 ticks
+N03319  828,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N03320  829,178 Task increment tick - xTickCount: 828
+N03321  830,178 Task increment tick - xTickCount: 829
+N03322  830,180 TaskTsk2 ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03325  830,184 TaskDelay for 2 ticks
+N03326  830,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N03327  831,178 Task increment tick - xTickCount: 830
+N03329  832,178 Task increment tick - xTickCount: 831
+N03330  832,180 TaskTsk2 ran for 1,9928 ms.
+           >>>> TaskSign switched in. <<<<
+N03333  832,185 TaskDelay for 2 ticks
+N03334  832,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N03335  833,178 Task increment tick - xTickCount: 832
+N03336  834,178 Task increment tick - xTickCount: 833
+N03337  834,180 TaskTsk2 ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N03340  834,184 TaskDelay for 2 ticks
+N03341  834,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N03342  835,178 Task increment tick - xTickCount: 834
+N03343  836,178 Task increment tick - xTickCount: 835
+N03344  836,180 TaskTsk2 ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N03347  836,184 TaskDelay for 2 ticks
+N03348  836,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N03349  837,178 Task increment tick - xTickCount: 836
+N03350  838,178 Task increment tick - xTickCount: 837
+N03351  838,180 TaskTsk2 ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N03354  838,184 TaskDelay for 2 ticks
+N03355  838,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N03356  839,178 Task increment tick - xTickCount: 838
+N03357  840,178 Task increment tick - xTickCount: 839
+N03358  840,180 TaskTsk2 ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N03361  840,184 TaskDelay for 2 ticks
+N03362  840,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskTsk2 switched in. <<<<
+N03363  840,303 TaskNotifyTake block: TaskTsk2, IndexToWait 0, ClearCountOnExit = TRUE, TicksToWait 100
+N03364  840,305 TaskTsk2 ran for 0,1182 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03365  841,178 Task increment tick - xTickCount: 840
+N03366  842,178 Task increment tick - xTickCount: 841
+N03367  842,180 TaskIDLE ran for 1,8741 ms.
+           >>>> TaskSign switched in. <<<<
+N03370  842,184 TaskDelay for 2 ticks
+N03371  842,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03372  843,178 Task increment tick - xTickCount: 842
+N03373  844,178 Task increment tick - xTickCount: 843
+N03374  844,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03377  844,184 TaskDelay for 2 ticks
+N03378  844,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03379  845,178 Task increment tick - xTickCount: 844
+N03380  846,178 Task increment tick - xTickCount: 845
+N03381  846,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N03384  846,184 TaskDelay for 2 ticks
+N03385  846,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03386  847,178 Task increment tick - xTickCount: 846
+N03388  848,178 Task increment tick - xTickCount: 847
+N03389  848,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N03392  848,185 TaskDelay for 2 ticks
+N03393  848,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03394  849,178 Task increment tick - xTickCount: 848
+N03395  850,178 Task increment tick - xTickCount: 849
+N03396  850,180 TaskIDLE ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N03399  850,184 TaskDelay for 2 ticks
+N03400  850,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03401  851,178 Task increment tick - xTickCount: 850
+N03402  852,178 Task increment tick - xTickCount: 851
+N03403  852,180 TaskIDLE ran for 1,9923 ms.
+           >>>> TaskSign switched in. <<<<
+N03406  852,184 TaskDelay for 2 ticks
+N03407  852,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03408  853,178 Task increment tick - xTickCount: 852
+N03409  854,178 Task increment tick - xTickCount: 853
+N03410  854,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N03413  854,184 TaskDelay for 2 ticks
+N03414  854,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03415  855,178 Task increment tick - xTickCount: 854
+N03416  855,180 TaskIDLE ran for 0,9925 ms.
+           >>>> TaskMain switched in. <<<<
+N03417  856,178 Task increment tick - xTickCount: 855
+N03418  856,179 TaskMain ran for 0,9998 ms.
+           >>>> TaskSign switched in. <<<<
+N03421  856,184 TaskDelay for 2 ticks
+N03422  856,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskMain switched in. <<<<
+N03423  857,178 Task increment tick - xTickCount: 856
+N03424  858,178 Task increment tick - xTickCount: 857
+N03425  858,180 TaskMain ran for 1,9927 ms.
+           >>>> TaskSign switched in. <<<<
+N03428  858,184 TaskDelay for 2 ticks
+N03429  858,187 TaskSign ran for 0,0073 ms.
+           >>>> TaskMain switched in. <<<<
+****** [Main: Resuming Tsk1] ******
+****** [Main: Waiting for Tsk1 and Tsk3 to finish] ******
+N03432  858,210 TaskDelay for 30 ticks
+N03433  858,213 TaskMain ran for 0,0261 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03434  859,178 Task increment tick - xTickCount: 858
+N03435  860,178 Task increment tick - xTickCount: 859
+N03436  860,180 TaskIDLE ran for 1,9666 ms.
+           >>>> TaskSign switched in. <<<<
+N03439  860,184 TaskDelay for 2 ticks
+N03440  860,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03441  861,178 Task increment tick - xTickCount: 860
+N03442  862,178 Task increment tick - xTickCount: 861
+N03443  862,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N03446  862,184 TaskDelay for 2 ticks
+N03447  862,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03448  863,178 Task increment tick - xTickCount: 862
+N03450  864,178 Task increment tick - xTickCount: 863
+N03451  864,180 TaskIDLE ran for 1,9930 ms.
+           >>>> TaskSign switched in. <<<<
+N03454  864,184 TaskDelay for 2 ticks
+N03455  864,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03456  865,178 Task increment tick - xTickCount: 864
+N03457  866,178 Task increment tick - xTickCount: 865
+N03458  866,180 TaskIDLE ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N03461  866,184 TaskDelay for 2 ticks
+N03462  866,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03463  867,178 Task increment tick - xTickCount: 866
+N03464  867,180 TaskIDLE ran for 0,9925 ms.
+           >>>> TaskTsk1 switched in. <<<<
+N03465  867,184 QueueSend to QueueTest failed: TicksToWait 0, CopyPosition queueSEND_TO_BACK
+****** [Tsk1: Error sending to queue] ******
+****** [Tsk1: Finished, suspending myself] ******
+N03468  867,188 TaskSuspend TaskTsk1
+N03469  867,190 TaskTsk1 ran for 0,0104 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03470  868,178 Task increment tick - xTickCount: 867
+N03471  868,180 TaskIDLE ran for 0,9895 ms.
+           >>>> TaskSign switched in. <<<<
+N03474  868,184 TaskDelay for 2 ticks
+N03475  868,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03476  869,178 Task increment tick - xTickCount: 868
+N03477  870,178 Task increment tick - xTickCount: 869
+N03478  870,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03481  870,184 TaskDelay for 2 ticks
+N03482  870,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03483  871,178 Task increment tick - xTickCount: 870
+N03484  872,178 Task increment tick - xTickCount: 871
+N03485  872,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N03488  872,184 TaskDelay for 2 ticks
+N03489  872,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03490  873,178 Task increment tick - xTickCount: 872
+N03491  874,178 Task increment tick - xTickCount: 873
+N03492  874,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N03495  874,184 TaskDelay for 2 ticks
+N03496  874,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03497  875,178 Task increment tick - xTickCount: 874
+N03498  876,178 Task increment tick - xTickCount: 875
+N03499  876,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N03502  876,184 TaskDelay for 2 ticks
+N03503  876,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03504  877,178 Task increment tick - xTickCount: 876
+N03505  878,178 Task increment tick - xTickCount: 877
+N03506  878,180 TaskIDLE ran for 1,9925 ms.
+           >>>> TaskSign switched in. <<<<
+N03509  878,184 TaskDelay for 2 ticks
+N03510  878,187 TaskSign ran for 0,0077 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03511  879,178 Task increment tick - xTickCount: 878
+N03513  880,178 Task increment tick - xTickCount: 879
+N03514  880,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N03517  880,185 TaskDelay for 2 ticks
+N03518  880,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03519  881,178 Task increment tick - xTickCount: 880
+N03520  882,178 Task increment tick - xTickCount: 881
+N03521  882,180 TaskIDLE ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N03524  882,184 TaskDelay for 2 ticks
+N03525  882,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03526  883,178 Task increment tick - xTickCount: 882
+N03527  884,178 Task increment tick - xTickCount: 883
+N03528  884,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03531  884,184 TaskDelay for 2 ticks
+N03532  884,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03533  885,178 Task increment tick - xTickCount: 884
+N03534  886,178 Task increment tick - xTickCount: 885
+N03535  886,180 TaskIDLE ran for 1,9924 ms.
+           >>>> TaskSign switched in. <<<<
+N03538  886,184 TaskDelay for 2 ticks
+N03539  886,187 TaskSign ran for 0,0076 ms.
+           >>>> TaskIDLE switched in. <<<<
+N03540  887,178 Task increment tick - xTickCount: 886
+N03541  888,178 Task increment tick - xTickCount: 887
+N03542  888,180 TaskIDLE ran for 1,9926 ms.
+           >>>> TaskSign switched in. <<<<
+N03545  888,185 TaskDelay for 2 ticks
+N03546  888,187 TaskSign ran for 0,0075 ms.
+           >>>> TaskMain switched in. <<<<
+N03547  889,178 Task increment tick - xTickCount: 888
+N03548  890,178 Task increment tick - xTickCount: 889
+N03549  890,180 TaskMain ran for 1,9922 ms.
+           >>>> TaskSign switched in. <<<<
+N03552  890,184 TaskDelay for 2 ticks
+N03553  890,187 TaskSign ran for 0,0074 ms.
+           >>>> TaskMain switched in. <<<<
+N03554  891,178 Task increment tick - xTickCount: 890
+****** [Main: Tsk1 and Tsk3 finished, deleting Tsk2] ******
+N03556  891,211 TaskDelete TaskTsk2 successful
+N03557  891,212 Free: address 0x20000D70, size 1032 bytes
+N03558  891,213 Free: address 0x20001178, size 104 bytes
+****** [Main: Tsk2 deleted] ******
+N03560  891,216 TaskNotify TaskTsk2: IndexToNotify 0, Action eNoAction, Value 0
+****** [Main: Sent notification to Tsk2] ******
+****** [Main: Deleting myself] ******
